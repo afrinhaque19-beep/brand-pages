@@ -725,6 +725,22 @@ a {
   translate: 0 -6px;
   rotate: -2deg;
 }
+/* Card colour comes from its category (data-tag), so a new tool only needs the tag */
+.tool-card[data-tag='Type'] {
+  background: var(--pink);
+}
+.tool-card[data-tag='Color'] {
+  background: var(--butter);
+}
+.tool-card[data-tag='Motion'] {
+  background: var(--lime);
+}
+.tool-card[data-tag='Make'] {
+  background: var(--cream);
+}
+.tool-card[data-tag='Inspo'] {
+  background: var(--tomato);
+}
 .tool-tag {
   font-weight: 700;
   font-size: 12px;

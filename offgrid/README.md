@@ -93,7 +93,7 @@ Everything lives in `index.html`:
 - **Motion timings and eases:** `T` and `EASE` at the top of the script
 - **Signup:** set `SIGNUP_ENDPOINT` to any URL that accepts a JSON `POST` of `{ "email": "..." }` (a Formspree form or your own function)
 - **Stickers on the board:** the `BOARD_STICKERS` array
-- **Tools:** the `.tool-card` links in the Tool Shed markup (`data-tag` sets the filter)
+- **Tools:** the `.tool-card` links in the Tool Shed markup (`data-tag` sets both the filter and the card colour)
 - **Scroll motion without writing GSAP:** add `data-reveal`, `data-reveal-stagger`, `data-pop`, `data-float` or `data-spin` to any element
 
 ## Accessibility and fallbacks
