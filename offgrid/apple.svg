@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440">
+      <defs>
+        <radialGradient id="apple-body" cx="38%" cy="36%" r="72%"><stop offset="0" stop-color="#ff8b74"/><stop offset=".3" stop-color="#e5402f"/><stop offset=".68" stop-color="#b9211d"/><stop offset="1" stop-color="#6e0d10"/></radialGradient>
+        <linearGradient id="apple-rim" x1="0" y1="0" x2="1" y2=".3"><stop offset=".5" stop-color="#3a0508" stop-opacity="0"/><stop offset="1" stop-color="#3a0508" stop-opacity=".5"/></linearGradient>
+        <radialGradient id="apple-shine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="apple-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#171515" stop-opacity=".38"/><stop offset="1" stop-color="#171515" stop-opacity="0"/></radialGradient>
+        <linearGradient id="apple-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe07f"/><stop offset="1" stop-color="#5c8f2e"/></linearGradient>
+        <filter id="apple-blur"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <ellipse cx="200" cy="424" rx="160" ry="18" fill="url(#apple-shadow)"/>
+      <path d="M200 108 C162 76 74 74 44 152 C14 232 50 338 112 390 C142 414 172 406 200 394 C228 406 258 414 288 390 C350 338 386 232 356 152 C326 74 238 76 200 108Z" fill="url(#apple-body)"/>
+      <path d="M200 108 C162 76 74 74 44 152 C14 232 50 338 112 390 C142 414 172 406 200 394 C228 406 258 414 288 390 C350 338 386 232 356 152 C326 74 238 76 200 108Z" fill="url(#apple-rim)"/>
+      <ellipse cx="200" cy="116" rx="48" ry="16" fill="#5a0a0d" opacity=".45" filter="url(#apple-blur)"/>
+      <ellipse cx="262" cy="352" rx="56" ry="22" fill="#ff9a7a" opacity=".3" filter="url(#apple-blur)"/>
+      <g fill="#ffd9a0" opacity=".55">
+        <circle cx="90" cy="220" r="2.2"/><circle cx="140" cy="262" r="1.8"/><circle cx="175" cy="190" r="2"/><circle cx="232" cy="170" r="1.6"/><circle cx="282" cy="212" r="2.4"/>
+        <circle cx="312" cy="262" r="2"/><circle cx="250" cy="302" r="1.8"/><circle cx="160" cy="332" r="2"/><circle cx="205" cy="250" r="1.5"/><circle cx="120" cy="300" r="1.7"/>
+        <circle cx="300" cy="322" r="1.9"/><circle cx="330" cy="190" r="1.6"/><circle cx="70" cy="272" r="1.8"/><circle cx="216" cy="352" r="1.6"/><circle cx="262" cy="132" r="1.5"/>
+      </g>
+      <ellipse cx="122" cy="170" rx="30" ry="64" transform="rotate(24 122 170)" fill="url(#apple-shine)" opacity=".75"/>
+      <ellipse cx="106" cy="140" rx="8" ry="18" transform="rotate(24 106 140)" fill="#fff" opacity=".85"/>
+      <path d="M201 116 C200 82 206 50 226 22" stroke="#5a3418" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M204 100 C204 76 208 52 222 30" stroke="#8d5b30" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g class="apple-leaf">
+        <path d="M214 70 C240 34 296 30 322 46 C296 82 250 92 214 70Z" fill="url(#apple-leaf)" stroke="#3f6a1f" stroke-width="2.5"/>
+        <path d="M218 68 C250 58 286 49 318 47" stroke="#3f6a1f" stroke-width="2" fill="none"/>
+      </g>
+</svg>

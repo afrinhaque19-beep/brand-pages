@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OFFGRID® — The Creative Afterhours Club</title>
+<meta name="description" content="OFFGRID® is a creative afterhours club for people who make things anyway. Make good things. Break the boring rules.">
+<meta name="theme-color" content="#A8C4BB">
+<meta property="og:title" content="OFFGRID® — The Creative Afterhours Club">
+<meta property="og:description" content="Make good things. Break the boring rules.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: unfiltered, curious, playful, slightly chaotic. Short lines, loud headlines.
+   IDEA: an underground design magazine that accidentally became a website.
+   A designer's chaotic creative desk came alive: the apple is the brand character,
+   the type does the shouting, the stickers tell the stories, motion is the personality. */
+/* ==========================================================================
+   OFFGRID® design tokens
+   ========================================================================== */
+:root {
+  --mint: #a8c4bb;
+  --pink: #f1a8d2;
+  --tomato: #d84d43;
+  --cobalt: #1557a5;
+  --lime: #a6ce68;
+  --butter: #f2d66a;
+  --ink: #171515;
+  --cream: #f5ecd6;
+  --paper: #fffaf0;
+
+  --font-display: 'Bowlby One SC', Impact, sans-serif;
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+
+  --stroke: 3px;
+  --radius: 14px;
+  --gutter: clamp(18px, 3vw, 40px);
+  --max: 1240px;
+}
+
+/* Rule of thumb: static tilts use the CSS `rotate` / `translate` properties,
+   GSAP owns `transform`. They stack, so nothing fights. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--mint);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+/* The tilted marquees and edge stickers bleed past the viewport on purpose.
+   `clip` (not `hidden`) hides that without creating a scroll container,
+   so ScrollTrigger keeps measuring against the window. */
+main {
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 8px;
+  font-weight: 700;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+/* ==========================================================================
+   Type
+   ========================================================================== */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+/* The signature lettering: pale fill, thick black outline, hard offset shadow */
+.pop {
+  color: var(--pink);
+  -webkit-text-stroke: 0.045em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(44px, 8vw, 120px);
+}
+
+.lede {
+  margin: 0;
+  max-width: 380px;
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.lede--wide {
+  margin-top: 24px;
+  max-width: 560px;
+  font-size: 19px;
+}
+.lede--center {
+  margin-top: 26px;
+  max-width: 560px;
+  font-size: 20px;
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.container {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.section {
+  position: relative;
+  padding: clamp(80px, 9vw, 130px) var(--gutter);
+}
+.section--cream {
+  background: var(--cream);
+  border-block: var(--stroke) solid var(--ink);
+}
+.section--cobalt {
+  background: var(--cobalt);
+  color: var(--cream);
+}
+.section--pink {
+  background: var(--pink);
+  border-top: var(--stroke) solid var(--ink);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+}
+
+.section-sticker {
+  position: absolute;
+  width: clamp(64px, 8.5vw, 124px);
+  z-index: 2;
+}
+
+.sticker {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   Grain
+   ========================================================================== */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.32;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.9s steps(4) infinite;
+}
+@keyframes grain {
+  0%,
+  100% { transform: translate(0, 0); }
+  25% { transform: translate(-3%, 2%); }
+  50% { transform: translate(2%, -3%); }
+  75% { transform: translate(-1%, -1%); }
+}
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+.nav {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px var(--gutter);
+}
+.logo {
+  font-size: 30px;
+  text-decoration: none;
+}
+.logo sup {
+  font-size: 0.5em;
+}
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.nav-links a {
+  text-decoration: none;
+}
+.nav-links a:hover {
+  color: var(--cobalt);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  background: var(--butter);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: translate 0.25s cubic-bezier(0.3, 1.8, 0.5, 1), rotate 0.25s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.pill:hover {
+  translate: 0 -3px;
+  rotate: -3deg;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 20px 140px;
+  text-align: center;
+}
+
+.hero-object {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(660px, 88vw);
+  translate: -50% -50%;
+  z-index: 1;
+}
+.apple {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hero-sticker {
+  position: absolute;
+  z-index: 3;
+}
+.hero-sticker.is-behind {
+  z-index: 1;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.kicker {
+  margin-bottom: 22px;
+  padding: 8px 14px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(44px, 10.5vw, 150px);
+  line-height: 0.95;
+}
+.hero-title .line {
+  display: block;
+  white-space: nowrap;
+}
+.char {
+  display: inline-block;
+}
+.hero-dot {
+  color: var(--butter);
+}
+
+.hero-sub {
+  margin: 22px 0 0;
+  padding: 6px 18px;
+  background: var(--mint);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: clamp(18px, 2vw, 26px);
+  font-style: italic;
+  font-weight: 700;
+  rotate: -3deg;
+}
+
+.hero-cta {
+  position: relative;
+  margin-top: 34px;
+}
+
+.bubble {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: -34px;
+  white-space: nowrap;
+  padding: 8px 14px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px 16px 16px 3px;
+  font-weight: 700;
+  font-size: 14px;
+  rotate: 6deg;
+}
+
+.hero-foot {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 30px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+}
+.scroll-cue {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 2.5px solid var(--ink);
+  border-radius: 50%;
+  background: var(--cream);
+  text-decoration: none;
+  font-size: 18px;
+}
+
+/* ==========================================================================
+   Buttons, badges, chips
+   ========================================================================== */
+.cta-magnet {
+  display: inline-block;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 16px 28px;
+  font-size: clamp(18px, 1.8vw, 24px);
+  line-height: 1;
+  text-decoration: none;
+  background: var(--cobalt);
+  color: var(--cream);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+  cursor: pointer;
+  user-select: none;
+  transition: box-shadow 0.2s ease;
+}
+.cta:hover {
+  color: var(--cream);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.cta.is-pressed {
+  box-shadow: 1px 1px 0 var(--ink);
+}
+.cta:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  width: 100%;
+  padding: 8px;
+  border-radius: 50%;
+  border: var(--stroke) solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: clamp(11px, 1.15vw, 16px);
+  line-height: 1;
+  text-align: center;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 36px;
+}
+.chip {
+  min-height: 46px;
+  padding: 10px 20px;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-size: 16px;
+  background: var(--cream);
+  color: var(--ink);
+  cursor: pointer;
+  transition: translate 0.22s cubic-bezier(0.3, 1.8, 0.5, 1), rotate 0.22s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.chip:hover {
+  translate: 0 -3px;
+  rotate: -3deg;
+}
+.chip:active {
+  translate: 2px 2px;
+}
+.chip[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   Marquee
+   ========================================================================== */
+.marquee {
+  position: relative;
+  z-index: 5;
+  overflow: hidden;
+  margin: 0 -30px;
+  padding: 16px 0;
+  border-block: var(--stroke) solid var(--ink);
+  rotate: var(--tilt, -1.6deg);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  font-size: clamp(26px, 3vw, 40px);
+}
+.marquee--small .marquee-track {
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.marquee .pop {
+  color: inherit;
+}
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding-right: 34px;
+  white-space: nowrap;
+}
+.marquee-star {
+  width: 1em;
+  flex: none;
+}
+
+/* ==========================================================================
+   Manifesto
+   ========================================================================== */
+.scribble {
+  display: block;
+  width: min(560px, 80%);
+  height: auto;
+  margin: 4px 0 0 4%;
+}
+.manifesto-text {
+  margin: 40px 0 0;
+  max-width: 1100px;
+  font-weight: 700;
+  font-size: clamp(24px, 3.3vw, 46px);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.hl {
+  display: inline-block;
+  padding: 0 0.2em;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 var(--ink);
+  rotate: var(--r, -2deg);
+}
+
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 80px;
+}
+.rule {
+  position: relative;
+  flex: 1 1 280px;
+  padding: 34px 28px 28px;
+  background: var(--cream);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+.rule h3 {
+  margin: 14px 0 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.rule p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.rule .rule-num {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1;
+}
+.tape {
+  position: absolute;
+  top: -16px;
+  width: 110px;
+  height: 30px;
+  opacity: 0.9;
+  rotate: -3deg;
+  clip-path: polygon(3% 0, 97% 8%, 100% 30%, 96% 52%, 100% 78%, 97% 100%, 3% 92%, 0 70%, 4% 48%, 0 22%);
+}
+
+/* ==========================================================================
+   Playground
+   ========================================================================== */
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 60px;
+}
+.card {
+  flex: 1 1 320px;
+  min-width: 0;
+  padding: 14px;
+  background: var(--paper);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.card-art {
+  height: 300px;
+  overflow: hidden;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 10px;
+}
+.card-art-inner {
+  position: relative;
+  height: 100%;
+}
+.card-body {
+  padding: 22px 8px 8px;
+}
+.card-meta {
+  margin: 0;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+.card h3 {
+  margin: 10px 0 0;
+  font-size: 34px;
+}
+.card-desc {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Card artwork pieces */
+.art-abs {
+  position: absolute;
+}
+.card-art .badge.art-abs {
+  font-size: 14px;
+}
+.art-paper {
+  position: absolute;
+  left: 12%;
+  top: 14%;
+  width: 62%;
+  height: 70%;
+  background: var(--cream);
+  rotate: -6deg;
+}
+.art-zine {
+  position: absolute;
+  left: 18%;
+  top: 22%;
+  font-size: 86px;
+  line-height: 0.85;
+  rotate: -6deg;
+}
+.art-tag {
+  position: absolute;
+  right: 9%;
+  top: 12%;
+  padding: 8px 12px;
+  background: var(--tomato);
+  color: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  font-size: 15px;
+  rotate: 8deg;
+}
+.art-aa {
+  position: absolute;
+  left: 8%;
+  top: 8%;
+  font-size: 170px;
+  line-height: 1;
+}
+.art-amp {
+  position: absolute;
+  right: 8%;
+  bottom: 2%;
+  font-size: 150px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--butter);
+  rotate: 10deg;
+}
+.art-label {
+  position: absolute;
+  left: 10%;
+  bottom: 12%;
+  padding: 6px 12px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+/* ==========================================================================
+   Tool Shed
+   ========================================================================== */
+.tool-count {
+  margin-left: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.tools-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 40px;
+}
+.tool-card {
+  position: relative;
+  flex: 1 1 220px;
+  min-height: 160px;
+  padding: 20px;
+  color: var(--ink);
+  text-decoration: none;
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+  transition: translate 0.3s cubic-bezier(0.3, 1.7, 0.5, 1), rotate 0.3s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.tool-card:hover {
+  color: var(--ink);
+  translate: 0 -6px;
+  rotate: -2deg;
+}
+.tool-tag {
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+.tool-name {
+  display: block;
+  margin-top: 12px;
+  font-size: 26px;
+}
+.tool-note {
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+.tool-arrow {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+
+/* ==========================================================================
+   Personality / sticker board
+   ========================================================================== */
+.board {
+  position: relative;
+  margin-top: 50px;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--cream);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+.board-hit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  cursor: crosshair;
+  z-index: 1;
+}
+.board-notes {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  gap: 22px 26px;
+  min-height: 560px;
+  padding: 60px clamp(18px, 4vw, 70px) 90px;
+}
+.board-title {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.note {
+  padding: 14px 20px;
+  border: var(--stroke) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font-weight: 700;
+  font-size: clamp(17px, 1.6vw, 22px);
+}
+.slapped {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  pointer-events: none;
+  z-index: 3;
+}
+.slapped .badge {
+  width: 100%;
+  height: 100%;
+  font-size: 13px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.board-bar {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.board-bar button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--ink);
+  color: var(--cream);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 999px;
+  font: inherit;
+  letter-spacing: 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Finale
+   ========================================================================== */
+.finale {
+  border-top: var(--stroke) solid var(--ink);
+  padding-bottom: 100px;
+  text-align: center;
+}
+.finale-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.finale-title {
+  margin: 0;
+  font-size: clamp(56px, 10vw, 150px);
+}
+.join-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+  width: 100%;
+  max-width: 640px;
+  margin-top: 38px;
+}
+.field {
+  flex: 1 1 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+.field input {
+  min-height: 58px;
+  padding: 0 18px;
+  background: var(--cream);
+  border: var(--stroke) solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+.form-error {
+  flex-basis: 100%;
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  background: var(--cream);
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  font-weight: 700;
+}
+.joined {
+  margin: 38px 0 0;
+  padding: 18px 28px;
+  background: var(--butter);
+  border: var(--stroke) solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--ink);
+  font-size: 24px;
+  rotate: -2deg;
+}
+.finale-sticker-left {
+  left: 7%;
+  top: 120px;
+}
+.finale-sticker-right {
+  right: 8%;
+  top: 200px;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  margin-top: -10px;
+  padding: 90px var(--gutter) 36px;
+  background: var(--ink);
+  color: var(--cream);
+}
+.footer-word {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(50px, 14.5vw, 212px);
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke-color: var(--cream);
+  text-shadow: 0.05em 0.05em 0 var(--tomato);
+}
+.footer-word .letter {
+  display: inline-block;
+  cursor: default;
+}
+.footer-word sup {
+  font-size: 0.3em;
+  vertical-align: top;
+  color: var(--cream);
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+.footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  margin-top: 50px;
+  padding-top: 24px;
+  border-top: 2px solid var(--cream);
+  font-size: 14px;
+  font-weight: 500;
+}
+.footer-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  font-weight: 700;
+}
+.footer-bar a {
+  text-decoration: none;
+}
+.footer-bar a:hover,
+.footer-bar .to-top {
+  color: var(--butter);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 720px) {
+  .nav-links {
+    order: 3;
+    width: 100%;
+    gap: 18px;
+  }
+  .hero {
+    min-height: 720px;
+  }
+  .bubble {
+    display: none;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    white-space: nowrap;
+  }
+  /* Smaller, quieter collage on phones: stickers tuck behind the copy */
+  .hero-sticker {
+    z-index: 1;
+  }
+  .hero-title {
+    font-size: 12vw;
+  }
+  .hero-foot span {
+    display: none;
+  }
+  .hero-foot {
+    justify-content: center;
+  }
+  .section-sticker {
+    width: 64px;
+  }
+  .board,
+  .board-notes {
+    min-height: 640px;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion: GSAP already skips everything; this covers the CSS bits.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .grain {
+    animation: none;
+  }
+  .pill,
+  .chip,
+  .tool-card,
+  .cta {
+    transition: none;
+  }
+}
+
+/* ==========================================================================
+   Static-page additions
+   ========================================================================== */
+[hidden] {
+  display: none !important;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.tool-arrow {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+}
+.board-stickers {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.art-paper {
+  clip-path: polygon(0 3%, 12% 0, 30% 4%, 52% 0, 76% 3%, 100% 0, 97% 30%, 100% 62%, 98% 100%, 70% 97%, 44% 100%, 18% 96%, 0 100%, 3% 64%);
+}
+.footer-more {
+  color: var(--butter);
+  font-weight: 700;
+}
+</style>
+</head>
+<body>
+<!-- Sticker shapes, defined once and reused with <use href="#s-…"> -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <pattern id="ging" width="14" height="14" patternUnits="userSpaceOnUse">
+      <rect width="14" height="14" fill="#F5ECD6"/>
+      <rect width="7" height="14" fill="#D84D43" opacity=".55"/>
+      <rect width="14" height="7" fill="#D84D43" opacity=".55"/>
+    </pattern>
+    <symbol id="s-star" viewBox="0 0 100 100">
+      <polygon points="50,4 62,36 96,38 69,59 79,94 50,74 21,94 31,59 4,38 38,36" stroke="#171515" stroke-width="5" stroke-linejoin="round"/>
+      <polygon points="50,4 62,36 96,38 69,59 79,94 50,74 21,94 31,59 4,38 38,36" transform="translate(11 11) scale(.78)" fill="none" stroke="#F5ECD6" stroke-width="2.5" stroke-dasharray="5 5"/>
+    </symbol>
+    <symbol id="s-smile" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#F2D66A" stroke="#171515" stroke-width="5"/>
+      <ellipse cx="36" cy="40" rx="5" ry="8" fill="#171515"/>
+      <ellipse cx="64" cy="40" rx="5" ry="8" fill="#171515"/>
+      <path d="M28 58 Q50 82 72 58" fill="none" stroke="#171515" stroke-width="5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="s-btn" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="45" fill="#F5ECD6" stroke="#171515" stroke-width="4"/>
+      <circle cx="50" cy="50" r="35" fill="#D84D43" stroke="#171515" stroke-width="3"/>
+      <circle cx="50" cy="50" r="23" fill="#F1A8D2" stroke="#171515" stroke-width="3"/>
+      <circle cx="43" cy="43" r="4.5" fill="#171515"/><circle cx="57" cy="43" r="4.5" fill="#171515"/>
+      <circle cx="43" cy="57" r="4.5" fill="#171515"/><circle cx="57" cy="57" r="4.5" fill="#171515"/>
+    </symbol>
+    <symbol id="s-flower" viewBox="0 0 100 100">
+      <g stroke="#171515" stroke-width="4">
+        <circle cx="77" cy="50" r="20"/><circle cx="63.5" cy="73.4" r="20"/><circle cx="36.5" cy="73.4" r="20"/>
+        <circle cx="23" cy="50" r="20"/><circle cx="36.5" cy="26.6" r="20"/><circle cx="63.5" cy="26.6" r="20"/>
+      </g>
+      <circle cx="50" cy="50" r="15" fill="#F2D66A" stroke="#171515" stroke-width="4"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a href="#top" class="logo display" aria-label="OFFGRID, back to top">OFFGRID<sup>®</sup></a>
+  <nav aria-label="Main" class="nav-links">
+    <a href="#manifesto">Manifesto</a>
+    <a href="#playground">Playground</a>
+    <a href="#tools">Tool Shed</a>
+    <a href="#club">The Club</a>
+  </nav>
+  <a href="#join" class="pill">CREATIVE PEOPLE CLUB ↗</a>
+</header>
+
+<main id="main">
+
+<!-- 01 · HERO ============================================================ -->
+<section id="top" class="hero">
+  <div class="hero-object" aria-hidden="true"><div class="hero-parallax"><div class="hero-float">
+    <svg viewBox="0 0 400 440" class="apple" focusable="false">
+      <defs>
+        <radialGradient id="apple-body" cx="38%" cy="36%" r="72%"><stop offset="0" stop-color="#ff8b74"/><stop offset=".3" stop-color="#e5402f"/><stop offset=".68" stop-color="#b9211d"/><stop offset="1" stop-color="#6e0d10"/></radialGradient>
+        <linearGradient id="apple-rim" x1="0" y1="0" x2="1" y2=".3"><stop offset=".5" stop-color="#3a0508" stop-opacity="0"/><stop offset="1" stop-color="#3a0508" stop-opacity=".5"/></linearGradient>
+        <radialGradient id="apple-shine" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <radialGradient id="apple-shadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#171515" stop-opacity=".38"/><stop offset="1" stop-color="#171515" stop-opacity="0"/></radialGradient>
+        <linearGradient id="apple-leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bfe07f"/><stop offset="1" stop-color="#5c8f2e"/></linearGradient>
+        <filter id="apple-blur"><feGaussianBlur stdDeviation="7"/></filter>
+      </defs>
+      <ellipse cx="200" cy="424" rx="160" ry="18" fill="url(#apple-shadow)"/>
+      <path d="M200 108 C162 76 74 74 44 152 C14 232 50 338 112 390 C142 414 172 406 200 394 C228 406 258 414 288 390 C350 338 386 232 356 152 C326 74 238 76 200 108Z" fill="url(#apple-body)"/>
+      <path d="M200 108 C162 76 74 74 44 152 C14 232 50 338 112 390 C142 414 172 406 200 394 C228 406 258 414 288 390 C350 338 386 232 356 152 C326 74 238 76 200 108Z" fill="url(#apple-rim)"/>
+      <ellipse cx="200" cy="116" rx="48" ry="16" fill="#5a0a0d" opacity=".45" filter="url(#apple-blur)"/>
+      <ellipse cx="262" cy="352" rx="56" ry="22" fill="#ff9a7a" opacity=".3" filter="url(#apple-blur)"/>
+      <g fill="#ffd9a0" opacity=".55">
+        <circle cx="90" cy="220" r="2.2"/><circle cx="140" cy="262" r="1.8"/><circle cx="175" cy="190" r="2"/><circle cx="232" cy="170" r="1.6"/><circle cx="282" cy="212" r="2.4"/>
+        <circle cx="312" cy="262" r="2"/><circle cx="250" cy="302" r="1.8"/><circle cx="160" cy="332" r="2"/><circle cx="205" cy="250" r="1.5"/><circle cx="120" cy="300" r="1.7"/>
+        <circle cx="300" cy="322" r="1.9"/><circle cx="330" cy="190" r="1.6"/><circle cx="70" cy="272" r="1.8"/><circle cx="216" cy="352" r="1.6"/><circle cx="262" cy="132" r="1.5"/>
+      </g>
+      <ellipse cx="122" cy="170" rx="30" ry="64" transform="rotate(24 122 170)" fill="url(#apple-shine)" opacity=".75"/>
+      <ellipse cx="106" cy="140" rx="8" ry="18" transform="rotate(24 106 140)" fill="#fff" opacity=".85"/>
+      <path d="M201 116 C200 82 206 50 226 22" stroke="#5a3418" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M204 100 C204 76 208 52 222 30" stroke="#8d5b30" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <g class="apple-leaf">
+        <path d="M214 70 C240 34 296 30 322 46 C296 82 250 92 214 70Z" fill="url(#apple-leaf)" stroke="#3f6a1f" stroke-width="2.5"/>
+        <path d="M218 68 C250 58 286 49 318 47" stroke="#3f6a1f" stroke-width="2" fill="none"/>
+      </g>
+    </svg>
+  </div></div></div>
+
+  <!-- data-depth: how strongly each sticker reacts to the cursor (negative = opposite way) -->
+  <div class="hero-sticker" data-depth="1.4" aria-hidden="true" style="left:12%;top:14%;width:clamp(64px,9vw,124px)"><div class="sticker-depth"><svg class="sticker sticker-bob sticker-spin" viewBox="0 0 100 100" fill="#F1A8D2"><use href="#s-star"/></svg></div></div>
+  <div class="hero-sticker" data-depth="-1" aria-hidden="true" style="right:13%;top:18%;width:clamp(56px,7.5vw,104px)"><div class="sticker-depth"><svg class="sticker sticker-bob" data-spin-hover viewBox="0 0 100 100" style="rotate:-12deg"><use href="#s-smile"/></svg></div></div>
+  <div class="hero-sticker is-behind" data-depth=".6" aria-hidden="true" style="left:25%;top:31%;width:clamp(44px,5vw,72px)"><div class="sticker-depth"><svg class="sticker sticker-bob" viewBox="0 0 100 100" fill="#A6CE68" style="rotate:14deg"><use href="#s-flower"/></svg></div></div>
+  <div class="hero-sticker" data-depth="1.8" aria-hidden="true" style="right:7%;top:47%;width:clamp(64px,8.5vw,120px)"><div class="sticker-depth"><svg class="sticker sticker-bob" data-spin-hover viewBox="0 0 100 100" fill="url(#ging)"><use href="#s-flower"/></svg></div></div>
+  <div class="hero-sticker" data-depth="-1.2" aria-hidden="true" style="right:26%;bottom:20%;width:clamp(54px,6.5vw,92px)"><div class="sticker-depth"><svg class="sticker sticker-bob sticker-spin" viewBox="0 0 100 100"><use href="#s-btn"/></svg></div></div>
+  <div class="hero-sticker" data-depth="1" aria-hidden="true" style="left:9%;bottom:25%;width:clamp(70px,8vw,112px)"><div class="sticker-depth"><span class="badge display sticker-bob" style="background:#F2D66A;rotate:-10deg"><span>MADE</span><span>AT</span><span>11:47PM</span></span></div></div>
+  <div class="hero-sticker is-behind" data-depth=".5" aria-hidden="true" style="left:31%;bottom:17%;width:clamp(40px,4.5vw,64px)"><div class="sticker-depth"><svg class="sticker sticker-bob" viewBox="0 0 100 100" fill="#A6CE68" style="rotate:-18deg"><use href="#s-star"/></svg></div></div>
+
+  <div class="hero-copy">
+    <span class="kicker">YOUR NEXT CREATIVE OBSESSION</span>
+    <h1 class="hero-title display pop" aria-label="Make good things.">
+      <span class="line" aria-hidden="true" data-split>MAKE GOOD</span>
+      <span class="line" aria-hidden="true"><span data-split>THINGS</span><span class="char hero-dot">.</span></span>
+    </h1>
+    <p class="hero-sub">Break the boring rules.</p>
+    <div class="hero-cta">
+      <span class="cta-magnet"><a href="#join" class="cta display">LET’S GET WEIRD <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></span>
+      <span class="bubble" aria-hidden="true">pssst… come in.</span>
+    </div>
+  </div>
+
+  <div class="hero-foot">
+    <span>INDEPENDENT BY DESIGN</span>
+    <a href="#manifesto" class="scroll-cue" aria-label="Scroll to the manifesto">↓</a>
+    <span>EST. AFTER HOURS</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true" style="background:#D84D43;color:#F5ECD6;--tilt:-1.6deg">
+  <div class="marquee-track display pop">
+    <div class="marquee-group">
+      <span>MAKE GOOD THINGS</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#F2D66A"><use href="#s-star"/></svg>
+      <span>BREAK THE BORING RULES</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#A6CE68"><use href="#s-star"/></svg>
+      <span>NO GATEKEEPING</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#F1A8D2"><use href="#s-star"/></svg>
+      <span>EST. AFTER HOURS</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#F2D66A"><use href="#s-star"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- 02 · MANIFESTO ======================================================= -->
+<section id="manifesto" class="section">
+  <div class="container">
+    <div data-reveal>
+      <p class="eyebrow">02 / THE MANIFESTO</p>
+      <h2 class="h2 display pop">AGAINST BORING.</h2>
+      <svg class="scribble" viewBox="0 0 400 60" aria-hidden="true" focusable="false"><path d="M8 40 C60 4 92 70 142 32 S222 8 262 44 S342 66 392 18" pathLength="1" stroke-dasharray="1" fill="none" stroke="#D84D43" stroke-width="7" stroke-linecap="round"/></svg>
+    </div>
+    <p class="manifesto-text" data-highlights>The internet got too <span class="hl" style="background:#F1A8D2;--r:-3deg">tidy.</span> Same grids, same gradients, brands that say nothing. OFFGRID is a club for people who <span class="hl" style="background:#F2D66A;--r:2deg">make things</span> anyway: <span class="hl" style="background:#A6CE68;--r:-2deg">zines,</span> stickers, type and weird little websites. And we show how we did it. No <span class="hl" style="background:#D84D43;--r:3deg">gatekeeping.</span> No perfect. Just good things, made on purpose.</p>
+
+    <div class="rules" data-reveal-stagger>
+      <div class="rule" style="rotate:-1.5deg">
+        <span class="tape" style="background:#F2D66A;left:38%" aria-hidden="true"></span>
+        <p class="rule-num display" style="color:#D84D43">01</p>
+        <h3>Make it before it’s ready.</h3>
+        <p>The first version is supposed to be ugly. Ship the sketch, then make it better.</p>
+      </div>
+      <div class="rule" style="rotate:1.2deg">
+        <span class="tape" style="background:#F1A8D2;left:30%" aria-hidden="true"></span>
+        <p class="rule-num display" style="color:#1557A5">02</p>
+        <h3>Share the process, not just the result.</h3>
+        <p>Show the mess, the files, the tools. Someone else is stuck where you were last week.</p>
+      </div>
+      <div class="rule" style="rotate:-.8deg">
+        <span class="tape" style="background:#A6CE68;left:42%" aria-hidden="true"></span>
+        <p class="rule-num display">03</p>
+        <h3>If it’s boring, break it.</h3>
+        <p>Rules are tools. Use the useful ones, bend the rest, and know which is which.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-sticker" style="right:5%;top:90px" data-pop aria-hidden="true"><div data-float><svg class="sticker" data-spin-hover viewBox="0 0 100 100" fill="#F1A8D2"><use href="#s-flower"/></svg></div></div>
+</section>
+
+<!-- 03 · PLAYGROUND ====================================================== -->
+<section id="playground" class="section section--cream">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">03 / THE PLAYGROUND</p>
+        <h2 class="h2 display pop" style="color:#A6CE68">THINGS WE MAKE.</h2>
+      </div>
+      <p class="lede">Three ongoing club projects. Pick one, bring your own weird, leave with something real.</p>
+    </div>
+
+    <div class="cards" data-reveal-stagger>
+      <article class="card">
+        <div class="card-art" style="background:#F2D66A"><div class="card-art-inner" aria-hidden="true">
+          <span class="art-paper"></span>
+          <span class="art-zine display pop">ZI<br>NE</span>
+          <span class="art-tag display">VOL. ??</span>
+          <svg class="sticker art-abs" viewBox="0 0 100 100" fill="#F1A8D2" style="right:10%;bottom:10%;width:84px"><use href="#s-star"/></svg>
+        </div></div>
+        <div class="card-body">
+          <p class="card-meta">01 · MONTHLY · IRL</p>
+          <h3 class="display">Zine Night</h3>
+          <p class="card-desc">One theme, one night, one photocopier. Cut, glue, staple, swap.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-art" style="background:#F1A8D2"><div class="card-art-inner" aria-hidden="true">
+          <svg class="sticker art-abs" viewBox="0 0 100 100" fill="#A6CE68" style="left:8%;top:10%;width:120px;rotate:-14deg"><use href="#s-star"/></svg>
+          <svg class="sticker art-abs" viewBox="0 0 100 100" style="right:12%;top:8%;width:96px;rotate:10deg"><use href="#s-smile"/></svg>
+          <svg class="sticker art-abs" viewBox="0 0 100 100" fill="url(#ging)" style="left:36%;top:36%;width:110px"><use href="#s-flower"/></svg>
+          <svg class="sticker art-abs" viewBox="0 0 100 100" style="left:10%;bottom:8%;width:80px"><use href="#s-btn"/></svg>
+          <span class="badge display art-abs" style="right:8%;bottom:14%;width:96px;height:96px;background:#F2D66A;rotate:-12deg"><span>STICK</span><span>IT</span><span>HERE</span></span>
+        </div></div>
+        <div class="card-body">
+          <p class="card-meta">02 · ONGOING · ONLINE</p>
+          <h3 class="display">Sticker Lab</h3>
+          <p class="card-desc">Design a sheet, print it, trade it, slap it on everything you own.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-art" style="background:#1557A5"><div class="card-art-inner" aria-hidden="true">
+          <span class="art-aa display pop">Aa</span>
+          <span class="art-amp display">&amp;</span>
+          <span class="art-label">SPECIMEN 001</span>
+        </div></div>
+        <div class="card-body">
+          <p class="card-meta">03 · MONTHLY · ONLINE</p>
+          <h3 class="display">Type Club</h3>
+          <p class="card-desc">A monthly lettering prompt. Posters, specimens and very loud headlines.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · TOOL SHED ======================================================= -->
+<section id="tools" class="section section--cobalt">
+  <div class="container">
+    <div data-reveal>
+      <p class="eyebrow">04 / THE TOOL SHED</p>
+      <h2 class="h2 display pop">CREATIVE FUEL.</h2>
+      <p class="lede lede--wide">The tools we reach for when the blank page is winning. Filter the shed, then go play.</p>
+      <div class="chips" role="group" aria-label="Filter tools">
+        <button type="button" class="chip display" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="chip display" data-filter="Type" aria-pressed="false">Type</button>
+        <button type="button" class="chip display" data-filter="Color" aria-pressed="false">Color</button>
+        <button type="button" class="chip display" data-filter="Motion" aria-pressed="false">Motion</button>
+        <button type="button" class="chip display" data-filter="Make" aria-pressed="false">Make</button>
+        <button type="button" class="chip display" data-filter="Inspo" aria-pressed="false">Inspo</button>
+        <span class="tool-count" aria-live="polite">10 tools in the shed</span>
+      </div>
+    </div>
+    <div class="tools-grid" data-reveal-stagger>
+      <a class="tool-card" data-tag="Type" href="https://fonts.google.com" target="_blank" rel="noopener noreferrer"><span class="tool-tag">TYPE</span><span class="tool-name display">Google Fonts</span><span class="tool-note">Free families for headlines that need to shout.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Type" href="https://www.fontshare.com" target="_blank" rel="noopener noreferrer"><span class="tool-tag">TYPE</span><span class="tool-name display">Fontshare</span><span class="tool-note">Free display faces with actual personality.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Color" href="https://coolors.co" target="_blank" rel="noopener noreferrer"><span class="tool-tag">COLOR</span><span class="tool-name display">Coolors</span><span class="tool-note">Spin palettes until one makes you grin.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Color" href="https://color.adobe.com" target="_blank" rel="noopener noreferrer"><span class="tool-tag">COLOR</span><span class="tool-name display">Adobe Color</span><span class="tool-note">Pull a palette out of a photo you love.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Motion" href="https://gsap.com" target="_blank" rel="noopener noreferrer"><span class="tool-tag">MOTION</span><span class="tool-name display">GSAP</span><span class="tool-note">Timelines and scroll tricks for the web.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Motion" href="https://rive.app" target="_blank" rel="noopener noreferrer"><span class="tool-tag">MOTION</span><span class="tool-name display">Rive</span><span class="tool-note">Interactive animations that react back.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Make" href="https://spline.design" target="_blank" rel="noopener noreferrer"><span class="tool-tag">MAKE</span><span class="tool-name display">Spline</span><span class="tool-note">3D objects without a 3D degree.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Make" href="https://www.figma.com" target="_blank" rel="noopener noreferrer"><span class="tool-tag">MAKE</span><span class="tool-name display">Figma</span><span class="tool-note">Sketch it, lay it out, prototype it.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Make" href="https://www.blender.org" target="_blank" rel="noopener noreferrer"><span class="tool-tag">MAKE</span><span class="tool-name display">Blender</span><span class="tool-note">Free 3D, for when you want the real apple.</span><span class="tool-arrow">↗</span></a>
+      <a class="tool-card" data-tag="Inspo" href="https://www.are.na" target="_blank" rel="noopener noreferrer"><span class="tool-tag">INSPO</span><span class="tool-name display">Are.na</span><span class="tool-note">A calm, ad-free place to hoard references.</span><span class="tool-arrow">↗</span></a>
+    </div>
+  </div>
+  <div class="section-sticker" style="right:6%;top:70px" data-pop aria-hidden="true"><svg class="sticker" data-spin viewBox="0 0 100 100" fill="#F2D66A"><use href="#s-star"/></svg></div>
+</section>
+
+<!-- 05 · PERSONALITY ===================================================== -->
+<section id="club" class="section section--pink">
+  <div class="container">
+    <div class="section-head" data-reveal>
+      <div>
+        <p class="eyebrow">05 / THE PERSONALITY</p>
+        <h2 class="h2 display pop" style="color:#F5ECD6">NOT FOR EVERYONE.</h2>
+      </div>
+      <p class="lede">If you love a template, that’s fine. This just isn’t your club. Everyone else: click the board and leave your mark.</p>
+    </div>
+    <div class="board" data-reveal>
+      <button type="button" class="board-hit" aria-label="Slap a sticker on the board"></button>
+      <div class="board-notes">
+        <span class="board-title display">OFFGRID IS FOR PEOPLE WHO…</span>
+        <span class="note" style="background:#F2D66A;rotate:-4deg">start before they’re ready</span>
+        <span class="note" style="background:#A6CE68;rotate:3deg">keep a folder called “weird ideas”</span>
+        <span class="note" style="background:#F1A8D2;rotate:-2deg">treat the brief as a suggestion</span>
+        <span class="note" style="background:#1557A5;color:#F5ECD6;rotate:4deg">would rather be interesting than safe</span>
+        <span class="note" style="background:#D84D43;rotate:-3deg">do their best work after 11pm</span>
+        <span class="note" style="background:#fffaf0;rotate:2deg">share the files, not just the flex</span>
+      </div>
+      <div class="board-stickers" aria-hidden="true"></div>
+      <div class="board-bar">
+        <span aria-live="polite">CLICK ANYWHERE TO SLAP A STICKER ✶ <span class="board-count">0</span> ON THE BOARD</span>
+        <button type="button" class="board-peel" hidden>Peel them all</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · FINALE ========================================================== -->
+<section id="join" class="section finale">
+  <div class="finale-inner" data-reveal>
+    <p class="eyebrow">06 / THE FINALE</p>
+    <h2 class="finale-title display pop">COME PLAY.</h2>
+    <p class="lede lede--center">Join the club. One email a month: new tools, new prompts and the next meetup.</p>
+    <form class="join-form">
+      <label class="field">YOUR EMAIL
+        <input type="email" name="email" required autocomplete="email" placeholder="you@studio.com">
+      </label>
+      <span class="cta-magnet"><button type="submit" class="cta display">JOIN THE CLUB <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></span>
+      <p class="form-error" role="alert" hidden>That didn’t go through. Try again in a minute?</p>
+    </form>
+    <p class="joined display" role="status" hidden>YOU’RE IN. SEE YOU AFTER HOURS.</p>
+  </div>
+  <div class="section-sticker finale-sticker-left" data-pop aria-hidden="true"><div data-float><svg class="sticker" data-spin-hover viewBox="0 0 100 100"><use href="#s-smile"/></svg></div></div>
+  <div class="section-sticker finale-sticker-right" data-pop aria-hidden="true"><div data-float><svg class="sticker" data-spin-hover viewBox="0 0 100 100" fill="#A6CE68"><use href="#s-flower"/></svg></div></div>
+</section>
+
+<div class="marquee marquee--small" aria-hidden="true" style="background:#F2D66A;color:#171515;--tilt:1.4deg">
+  <div class="marquee-track display">
+    <div class="marquee-group">
+      <span>COME PLAY</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#F1A8D2"><use href="#s-star"/></svg>
+      <span>BRING YOUR WEIRD</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#A6CE68"><use href="#s-star"/></svg>
+      <span>MADE AT 11:47PM</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#D84D43"><use href="#s-star"/></svg>
+      <span>NO TEMPLATES</span><svg class="marquee-star" viewBox="0 0 100 100" fill="#F1A8D2"><use href="#s-star"/></svg>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="footer">
+  <p class="footer-word display pop" aria-label="OFFGRID"><span class="letter" aria-hidden="true">O</span><span class="letter" aria-hidden="true">F</span><span class="letter" aria-hidden="true">F</span><span class="letter" aria-hidden="true">G</span><span class="letter" aria-hidden="true">R</span><span class="letter" aria-hidden="true">I</span><span class="letter" aria-hidden="true">D</span><sup aria-hidden="true">®</sup></p>
+  <div class="footer-bar">
+    <span>© OFFGRID® Creative Afterhours Club · Made at 11:47pm, on purpose.</span>
+    <nav aria-label="Footer">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#playground">Playground</a>
+      <a href="#tools">Tool Shed</a>
+      <a href="#top" class="to-top">Back to top ↑</a>
+    </nav>
+    <a href="https://github.com/afrinhaque19-beep/brand-pages" class="footer-more">More brand pages ↗</a>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(() => {
+  'use strict';
+
+  /* ------------------------------------------------------------------------
+     Settings
+     ------------------------------------------------------------------------ */
+
+  // Where "Join the club" sends emails: any endpoint that accepts a JSON POST
+  // of { "email": "..." } (Formspree, Basin, your own function). Leave empty
+  // and the form only shows the success message.
+  const SIGNUP_ENDPOINT = '';
+
+  // Motion timing system (seconds): micro 0.18–0.25, hover 0.25–0.4,
+  // headline 0.7–1, sections 0.6–0.9, ambient loops 4–8 (yoyo of ~3).
+  const T = { micro: 0.2, hover: 0.32, headline: 0.9, section: 0.8, ambient: 3 };
+  const EASE = { out: 'power3.out', pop: 'back.out(2)', spring: 'elastic.out(1, 0.45)', sine: 'sine.inOut' };
+
+  // What gets slapped on the sticker board, in order (then it loops).
+  const BOARD_STICKERS = [
+    { kind: 'star', fill: '#A6CE68' }, { kind: 'smile' }, { text: ['NO', 'TEMPLATES'], fill: '#F2D66A' },
+    { kind: 'btn' }, { kind: 'flower', fill: '#F1A8D2' }, { text: ['MADE AT', '11:47PM'], fill: '#A6CE68' },
+    { kind: 'star', fill: '#F1A8D2' }, { kind: 'flower', fill: 'url(#ging)' }, { text: ['WEIRD', 'IS GOOD'], fill: '#F1A8D2' },
+    { kind: 'star', fill: '#F2D66A' }, { text: ['CERTIFIED', 'NERD'], fill: '#fffaf0' }, { kind: 'flower', fill: '#A6CE68' },
+  ];
+  const MAX_BOARD_STICKERS = 30;
+
+  /* ------------------------------------------------------------------------
+     Environment
+     ------------------------------------------------------------------------ */
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+
+  const hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const motion = hasGsap && !reduce; // everything animated sits behind this
+  const cursorFx = motion && finePointer; // parallax, magnet, tilt: mouse/trackpad only
+
+  if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+
+  /* ------------------------------------------------------------------------
+     Smooth scroll (desktop only, same setup as the other brand pages)
+     ------------------------------------------------------------------------ */
+
+  let lenis = null;
+  if (cursorFx && typeof window.Lenis !== 'undefined') {
+    try {
+      lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.9, smoothWheel: true });
+      lenis.on('scroll', () => ScrollTrigger.update());
+      gsap.ticker.add((t) => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+      document.documentElement.classList.add('lenis', 'lenis-smooth');
+    } catch (e) {
+      lenis = null;
+    }
+  }
+
+  // In-page links glide with Lenis; native smooth scrolling handles the rest.
+  $$('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id.length > 1 ? $(id) : null;
+      if (!target || !lenis) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { duration: 1.4 });
+      if (id !== '#main') history.replaceState(null, '', id);
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     Hero: entrance, ambient loops, cursor parallax
+     ------------------------------------------------------------------------ */
+
+  function splitChars(el) {
+    const text = el.textContent;
+    el.textContent = '';
+    Array.from(text).forEach((ch) => {
+      if (ch === ' ') {
+        el.append(' ');
+        return;
+      }
+      const span = document.createElement('span');
+      span.className = 'char';
+      span.textContent = ch;
+      el.append(span);
+    });
+  }
+
+  function heroMotion() {
+    const hero = $('.hero');
+    $$('[data-split]', hero).forEach(splitChars);
+
+    gsap
+      .timeline({ defaults: { ease: EASE.out } })
+      .from('.kicker', { y: 20, opacity: 0, duration: 0.5 })
+      .from('.hero-title .char', { yPercent: 110, rotation: 12, opacity: 0, duration: T.headline, stagger: 0.045, ease: 'back.out(1.6)' }, '-=0.2')
+      .from('.hero-object', { scale: 0.75, rotation: -12, opacity: 0, duration: 1, ease: 'back.out(1.4)' }, '-=0.9')
+      .from('.hero-sticker', { scale: 0, rotation: -20, duration: 0.55, stagger: 0.08, ease: EASE.pop }, '-=0.5')
+      .from('.hero-sub', { y: 24, opacity: 0, duration: 0.6 }, '-=0.6')
+      .from('.hero-cta', { y: 24, opacity: 0, duration: 0.6 }, '-=0.45')
+      .from('.bubble', { scale: 0, rotation: -30, transformOrigin: '0% 100%', duration: 0.5, ease: EASE.pop })
+      .from('.hero-foot', { opacity: 0, duration: 0.6 }, '<');
+
+    // Ambient: only the apple and a few stickers move on their own.
+    gsap.to('.hero-float', { y: -16, rotation: 2.5, duration: T.ambient, repeat: -1, yoyo: true, ease: EASE.sine });
+    gsap.to('.apple-leaf', { rotation: -9, svgOrigin: '214 70', duration: 2, repeat: -1, yoyo: true, ease: EASE.sine });
+    $$('.sticker-bob', hero).forEach((el, i) => {
+      gsap.to(el, { y: -10, duration: 2.2 + (i % 3) * 0.45, repeat: -1, yoyo: true, ease: EASE.sine, delay: 1.4 + i * 0.17 });
+    });
+    gsap.to('.sticker-spin', { rotation: 360, duration: 14, repeat: -1, ease: 'none' });
+    gsap.to('.scroll-cue', { y: 7, duration: 0.8, repeat: -1, yoyo: true, ease: EASE.sine });
+
+    if (!cursorFx) return;
+    const appleX = gsap.quickTo('.hero-parallax', 'x', { duration: 0.8, ease: 'power3' });
+    const appleY = gsap.quickTo('.hero-parallax', 'y', { duration: 0.8, ease: 'power3' });
+    const layers = $$('.hero-sticker', hero).map((el) => {
+      const layer = $('.sticker-depth', el);
+      return {
+        depth: parseFloat(el.dataset.depth) || 1,
+        x: gsap.quickTo(layer, 'x', { duration: 0.9, ease: 'power3' }),
+        y: gsap.quickTo(layer, 'y', { duration: 0.9, ease: 'power3' }),
+      };
+    });
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      appleX(nx * 48);
+      appleY(ny * 32);
+      layers.forEach((l) => {
+        l.x(nx * -26 * l.depth);
+        l.y(ny * -18 * l.depth);
+      });
+    });
+    hero.addEventListener('pointerleave', () => {
+      appleX(0);
+      appleY(0);
+      layers.forEach((l) => {
+        l.x(0);
+        l.y(0);
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Scroll reveals and ambient loops, driven by data attributes
+       data-reveal          fade + rise when it enters the viewport
+       data-reveal-stagger  its children rise one after another
+       data-highlights      .hl words inside pop in like stickers
+       .scribble path       draws itself on (pathLength="1")
+       data-pop             sticker pops on
+       data-float           gentle ambient bob
+       data-spin            slow continuous rotation
+     ------------------------------------------------------------------------ */
+
+  function scrollMotion() {
+    const once = (trigger, start = 'top 85%') => ({ trigger, start, once: true });
+
+    $$('[data-reveal]').forEach((el) => {
+      gsap.from(el, { y: 45, opacity: 0, duration: T.section, ease: EASE.out, scrollTrigger: once(el) });
+    });
+    $$('[data-reveal-stagger]').forEach((group) => {
+      gsap.from(group.children, { y: 70, opacity: 0, duration: T.section, stagger: 0.12, ease: EASE.out, scrollTrigger: once(group) });
+    });
+    $$('[data-highlights]').forEach((p) => {
+      gsap.from($$('.hl', p), { scale: 0, rotation: -20, duration: 0.6, stagger: 0.15, ease: 'back.out(2.2)', scrollTrigger: once(p, 'top 75%') });
+    });
+    $$('.scribble path').forEach((path) => {
+      gsap.fromTo(path, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 1.4, ease: 'power2.inOut', scrollTrigger: once(path) });
+    });
+    $$('[data-pop]').forEach((el) => {
+      gsap.from(el, { scale: 0, rotation: -30, duration: 0.7, ease: EASE.pop, scrollTrigger: once(el, 'top 90%') });
+    });
+    $$('[data-float]').forEach((el, i) => {
+      gsap.to(el, { y: -12, duration: 2.5 + (i % 3) * 0.4, repeat: -1, yoyo: true, ease: EASE.sine });
+    });
+    $$('[data-spin]').forEach((el) => {
+      gsap.to(el, { rotation: 360, duration: 14, repeat: -1, ease: 'none' });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Marquees: infinite loop, slows right down on hover
+     ------------------------------------------------------------------------ */
+
+  function marquees() {
+    $$('.marquee').forEach((marquee) => {
+      const track = $('.marquee-track', marquee);
+      const group = $('.marquee-group', track);
+      track.append(group.cloneNode(true)); // two identical halves → seamless -50% loop
+      const loop = gsap.to(track, { xPercent: -50, duration: 28, ease: 'none', repeat: -1 });
+      marquee.addEventListener('mouseenter', () => gsap.to(loop, { timeScale: 0.2, duration: 0.5 }));
+      marquee.addEventListener('mouseleave', () => gsap.to(loop, { timeScale: 1, duration: 0.5 }));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Buttons: magnetic pull, press-down and spring-back
+     ------------------------------------------------------------------------ */
+
+  function magneticButtons() {
+    $$('.cta-magnet').forEach((wrap) => {
+      const button = wrap.firstElementChild;
+      const pullX = cursorFx ? gsap.quickTo(wrap, 'x', { duration: 0.6, ease: 'power3' }) : null;
+      const pullY = cursorFx ? gsap.quickTo(wrap, 'y', { duration: 0.6, ease: 'power3' }) : null;
+
+      const release = () => {
+        button.classList.remove('is-pressed');
+        if (motion) gsap.to(button, { x: 0, y: 0, scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.4)', overwrite: 'auto' });
+      };
+
+      if (pullX) {
+        wrap.addEventListener('pointermove', (e) => {
+          const r = wrap.getBoundingClientRect();
+          pullX((e.clientX - r.left - r.width / 2) * 0.35);
+          pullY((e.clientY - r.top - r.height / 2) * 0.42);
+        });
+      }
+      wrap.addEventListener('pointerleave', () => {
+        if (pullX) {
+          pullX(0);
+          pullY(0);
+        }
+        release();
+      });
+      button.addEventListener('pointerdown', () => {
+        button.classList.add('is-pressed');
+        if (motion) gsap.to(button, { x: 5, y: 5, scale: 0.97, duration: 0.18, ease: 'power2.out', overwrite: 'auto' });
+      });
+      button.addEventListener('pointerup', release);
+      button.addEventListener('pointercancel', release);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Playground cards: tilt toward the cursor, artwork zooms on hover
+     ------------------------------------------------------------------------ */
+
+  function projectCards() {
+    $$('.card').forEach((card) => {
+      const art = $('.card-art-inner', card);
+      gsap.set(card, { transformPerspective: 900 });
+      const rx = gsap.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3' });
+      const ry = gsap.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3' });
+      card.addEventListener('pointermove', (e) => {
+        const r = card.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 12);
+        rx(((e.clientY - r.top) / r.height - 0.5) * -10);
+      });
+      card.addEventListener('pointerenter', () => gsap.to(art, { scale: 1.07, rotation: -1.5, duration: 0.4, ease: 'power2.out', overwrite: 'auto' }));
+      card.addEventListener('pointerleave', () => {
+        rx(0);
+        ry(0);
+        gsap.to(art, { scale: 1, rotation: 0, duration: 0.4, ease: 'power2.out', overwrite: 'auto' });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Stickers that spin when touched
+     ------------------------------------------------------------------------ */
+
+  function stickerHover() {
+    $$('[data-spin-hover]').forEach((el) => {
+      el.addEventListener('mouseenter', () => gsap.to(el, { rotation: '+=180', scale: 1.1, duration: 0.9, ease: EASE.spring, overwrite: 'auto' }));
+      el.addEventListener('mouseleave', () => gsap.to(el, { scale: 1, duration: 0.5, ease: EASE.spring, overwrite: 'auto' }));
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Tool Shed filter (works without GSAP; cards pop back in with it)
+     ------------------------------------------------------------------------ */
+
+  function toolShed() {
+    const chips = $$('.chip[data-filter]');
+    const cards = $$('.tool-card');
+    const count = $('.tool-count');
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        const visible = cards.filter((card) => {
+          const show = filter === 'All' || card.dataset.tag === filter;
+          card.hidden = !show;
+          return show;
+        });
+        count.textContent = `${visible.length} ${visible.length === 1 ? 'tool' : 'tools'} in the shed`;
+        if (motion) {
+          gsap.fromTo(
+            visible,
+            { scale: 0.6, rotation: -6, opacity: 0 },
+            { scale: 1, rotation: 0, opacity: 1, y: 0, duration: 0.5, stagger: 0.045, ease: 'back.out(1.8)', overwrite: true },
+          );
+        }
+        if (hasGsap) ScrollTrigger.refresh();
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Sticker board: click to slap, "Peel them all" to clear
+     ------------------------------------------------------------------------ */
+
+  function makeSticker(spec) {
+    const holder = document.createElement('span');
+    holder.className = 'slapped';
+    if (spec.text) {
+      const badge = document.createElement('span');
+      badge.className = 'badge display';
+      badge.style.background = spec.fill;
+      spec.text.forEach((line) => {
+        const s = document.createElement('span');
+        s.textContent = line;
+        badge.append(s);
+      });
+      holder.append(badge);
+    } else {
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.setAttribute('class', 'sticker');
+      if (spec.fill) svg.setAttribute('fill', spec.fill);
+      const use = document.createElementNS(SVG_NS, 'use');
+      use.setAttribute('href', `#s-${spec.kind}`);
+      svg.append(use);
+      holder.append(svg);
+    }
+    return holder;
+  }
+
+  function stickerBoard() {
+    const board = $('.board');
+    const hit = $('.board-hit', board);
+    const layer = $('.board-stickers', board);
+    const counter = $('.board-count', board);
+    const peelBtn = $('.board-peel', board);
+    let n = 0;
+
+    const update = () => {
+      const total = layer.children.length;
+      counter.textContent = total;
+      peelBtn.hidden = total === 0;
+    };
+
+    hit.addEventListener('click', (e) => {
+      const r = hit.getBoundingClientRect();
+      const fromKeyboard = e.detail === 0; // no pointer position: drop it somewhere random
+      const x = fromKeyboard ? Math.random() * r.width : e.clientX - r.left;
+      const y = fromKeyboard ? Math.random() * r.height : e.clientY - r.top;
+      const el = makeSticker(BOARD_STICKERS[n++ % BOARD_STICKERS.length]);
+      el.style.left = `${Math.round(x - 46)}px`;
+      el.style.top = `${Math.round(y - 46)}px`;
+      el.style.rotate = `${Math.round(Math.random() * 44 - 22)}deg`;
+      layer.append(el);
+      while (layer.children.length > MAX_BOARD_STICKERS) layer.firstElementChild.remove();
+      if (motion) gsap.from(el, { scale: 0, rotation: -40, duration: 0.6, ease: 'elastic.out(1, 0.5)' });
+      update();
+    });
+
+    peelBtn.addEventListener('click', () => {
+      const all = Array.from(layer.children);
+      const clear = () => {
+        layer.replaceChildren();
+        update();
+        hit.focus();
+      };
+      if (!motion || !all.length) return clear();
+      gsap.to(all, { scale: 0, rotation: 40, opacity: 0, duration: 0.35, stagger: 0.02, ease: 'back.in(2)', onComplete: clear });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Signup
+     ------------------------------------------------------------------------ */
+
+  function signup() {
+    const form = $('.join-form');
+    const done = $('.joined');
+    const error = $('.form-error', form);
+    const submit = $('button[type="submit"]', form);
+
+    const showDone = () => {
+      form.hidden = true;
+      done.hidden = false;
+      if (motion) gsap.from(done, { scale: 0.4, rotation: -12, opacity: 0, duration: 0.8, ease: 'elastic.out(1, 0.5)' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      if (!SIGNUP_ENDPOINT) return showDone();
+      const email = new FormData(form).get('email');
+      submit.disabled = true;
+      try {
+        const res = await fetch(SIGNUP_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        showDone();
+      } catch {
+        error.hidden = false;
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Footer letters jump when touched
+     ------------------------------------------------------------------------ */
+
+  function footerLetters() {
+    $$('.footer-word .letter').forEach((letter) => {
+      letter.addEventListener('mouseenter', () => {
+        gsap
+          .timeline({ overwrite: 'auto' })
+          .to(letter, { yPercent: -14, rotation: -7, duration: 0.22, ease: 'power2.out' })
+          .to(letter, { yPercent: 0, rotation: 0, duration: 0.8, ease: 'elastic.out(1, 0.35)' });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Go
+     ------------------------------------------------------------------------ */
+
+  toolShed();
+  stickerBoard();
+  signup();
+
+  if (motion) {
+    heroMotion();
+    scrollMotion();
+    marquees();
+    stickerHover();
+    footerLetters();
+  }
+  magneticButtons();
+  if (cursorFx) projectCards();
+
+  // Web fonts change heights once they load, so re-measure the scroll triggers.
+  if (hasGsap && document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>
