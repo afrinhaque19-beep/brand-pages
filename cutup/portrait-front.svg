@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 220 280">
+  <defs>
+    <pattern id="ht" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.1" fill="#1557A5"/></pattern>
+    <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="-10" y="-10" width="220" height="280" fill="#F5ECD6"/>
+  <rect width="200" height="260" fill="#F1A8D2"/>
+  <g fill="url(#ht)"><path d="M26 260 C30 222 58 204 84 198 L86 178 C70 168 62 148 62 124 C62 98 70 80 84 72 C80 56 88 38 100 36 C112 38 120 56 116 72 C130 80 138 98 138 124 C138 148 130 168 114 178 L116 198 C142 204 170 222 174 260 Z"/><circle cx="100" cy="30" r="22"/></g>
+  <g fill="url(#shade)"><path d="M26 260 C30 222 58 204 84 198 L86 178 C70 168 62 148 62 124 C62 98 70 80 84 72 C80 56 88 38 100 36 C112 38 120 56 116 72 C130 80 138 98 138 124 C138 148 130 168 114 178 L116 198 C142 204 170 222 174 260 Z"/><circle cx="100" cy="30" r="22"/></g>
+  <g fill="none" stroke="#171515" stroke-width="2"><path d="M26 260 C30 222 58 204 84 198 L86 178 C70 168 62 148 62 124 C62 98 70 80 84 72 C80 56 88 38 100 36 C112 38 120 56 116 72 C130 80 138 98 138 124 C138 148 130 168 114 178 L116 198 C142 204 170 222 174 260 Z"/><circle cx="100" cy="30" r="22"/></g>
+</svg>
