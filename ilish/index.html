@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ilish Mach · Hilsa of Bangladesh</title>
+<meta name="description" content="ইলিশ মাছ, the national fish of Bangladesh. Eat it with love, keep it with care: the story of one silver fish, how to bring a good one home, and how to make sure it keeps coming back.">
+<meta name="theme-color" content="#f7efdd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Galada&family=Instrument+Serif:ital@0;1&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a story told at a Bangladeshi kitchen table in monsoon: warm, proud, a little funny.
+   IDEA: one cream sheet of a jamdani-bordered storybook, chapters (অধ্যায়) one to eight; one 3D ilish swims through it.
+   PICTURE: the fish itself, a glass plate that cooks five dishes, a hand-drawn majhi at dawn, small working tools.
+   COLOUR and TYPE: cream, ilish red, ink; silver and river teal from the fish; turmeric. Galada for the big Bangla,
+   Tiro Bangla + Instrument Serif for headings, Anek Bangla for text. Purpose: ভালোবেসে খাই, যত্নে রাখি. */
+:root{
+  --cream:#f7efdd; --paper:#fbf6ea; --sand:#e3d3b4;
+  --red:#b3261e; --red-deep:#7d1712; --ink:#2b1a17; --ink-soft:#5a423c;
+  --silver:#8fa3a6; --river:#2f5a62; --turmeric:#d9a24e;
+  --font-title:"Galada","Tiro Bangla",serif;
+  --font-display:"Instrument Serif","Tiro Bangla",Georgia,serif;
+  --font-bn:"Tiro Bangla","Anek Bangla","Noto Serif Bengali",serif;
+  --font-body:"Anek Bangla","Hind Siliguri","Segoe UI",system-ui,sans-serif;
+  --gutter:clamp(28px,6vw,88px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.62;overflow-x:hidden}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:3;pointer-events:none}
+main,header,footer{position:relative;z-index:1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bn{font-family:var(--font-bn)}
+svg.buti{width:1em;height:1em;display:inline-block;fill:currentColor;flex:none}
+.skip{position:absolute;left:-9999px;top:10px;z-index:20;background:var(--red);color:var(--cream);padding:8px 14px;border-radius:999px}
+.skip:focus{left:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="b1" viewBox="0 0 9 9"><rect x="0.08" y="4.08" width=".84" height=".84"/><rect x="1.08" y="3.08" width=".84" height=".84"/><rect x="1.08" y="5.08" width=".84" height=".84"/><rect x="2.08" y="2.08" width=".84" height=".84"/><rect x="2.08" y="4.08" width=".84" height=".84"/><rect x="2.08" y="6.08" width=".84" height=".84"/><rect x="3.08" y="1.08" width=".84" height=".84"/><rect x="3.08" y="3.08" width=".84" height=".84"/><rect x="3.08" y="5.08" width=".84" height=".84"/><rect x="3.08" y="7.08" width=".84" height=".84"/><rect x="4.08" y="0.08" width=".84" height=".84"/><rect x="4.08" y="2.08" width=".84" height=".84"/><rect x="4.08" y="4.08" width=".84" height=".84"/><rect x="4.08" y="6.08" width=".84" height=".84"/><rect x="4.08" y="8.08" width=".84" height=".84"/><rect x="5.08" y="1.08" width=".84" height=".84"/><rect x="5.08" y="3.08" width=".84" height=".84"/><rect x="5.08" y="5.08" width=".84" height=".84"/><rect x="5.08" y="7.08" width=".84" height=".84"/><rect x="6.08" y="2.08" width=".84" height=".84"/><rect x="6.08" y="4.08" width=".84" height=".84"/><rect x="6.08" y="6.08" width=".84" height=".84"/><rect x="7.08" y="3.08" width=".84" height=".84"/><rect x="7.08" y="5.08" width=".84" height=".84"/><rect x="8.08" y="4.08" width=".84" height=".84"/></symbol><symbol id="b2" viewBox="0 0 9 9"><rect x="0.08" y="4.08" width=".84" height=".84"/><rect x="1.08" y="1.08" width=".84" height=".84"/><rect x="1.08" y="7.08" width=".84" height=".84"/><rect x="2.08" y="2.08" width=".84" height=".84"/><rect x="2.08" y="6.08" width=".84" height=".84"/><rect x="3.08" y="3.08" width=".84" height=".84"/><rect x="3.08" y="4.08" width=".84" height=".84"/><rect x="3.08" y="5.08" width=".84" height=".84"/><rect x="4.08" y="0.08" width=".84" height=".84"/><rect x="4.08" y="3.08" width=".84" height=".84"/><rect x="4.08" y="4.08" width=".84" height=".84"/><rect x="4.08" y="5.08" width=".84" height=".84"/><rect x="4.08" y="8.08" width=".84" height=".84"/><rect x="5.08" y="3.08" width=".84" height=".84"/><rect x="5.08" y="4.08" width=".84" height=".84"/><rect x="5.08" y="5.08" width=".84" height=".84"/><rect x="6.08" y="2.08" width=".84" height=".84"/><rect x="6.08" y="6.08" width=".84" height=".84"/><rect x="7.08" y="1.08" width=".84" height=".84"/><rect x="7.08" y="7.08" width=".84" height=".84"/><rect x="8.08" y="4.08" width=".84" height=".84"/></symbol></defs></svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#top">Skip to content</a>
+
+<style>
+/* ---- design system: bar, chapters, buttons, cards ---- */
+.bar{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--gutter)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red);background:var(--cream);padding:2px 14px 2px 10px;border-radius:999px;flex:none}
+.brand svg{font-size:18px}
+.brand b{font-family:var(--font-title);font-weight:400;font-size:26px;line-height:1.4;padding-top:.1em}
+.brand span{font-size:12px;color:var(--ink)}
+.bar nav{display:flex;gap:2px;background:var(--cream);border-radius:999px;padding:4px 6px;overflow-x:auto;scrollbar-width:none}
+.bar nav a{font-size:14px;font-weight:500;text-decoration:none;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.bar nav a .bn{color:var(--red);margin-right:4px}
+.bar nav a:hover{background:var(--red);color:var(--cream)}
+.bar nav a:hover .bn{color:var(--cream)}
+.thread{position:fixed;left:calc(var(--gutter)/2 - 1px);top:0;bottom:0;width:2px;z-index:4;pointer-events:none}
+.thread i{position:absolute;inset:0;background:var(--red);transform-origin:top;transform:scaleY(0)}
+.thread svg{position:absolute;left:-8px;top:0;font-size:18px;color:var(--red);background:var(--cream)}
+@media (max-width:820px){.bar{flex-wrap:wrap;padding:8px 12px}.brand span{display:none}.bar nav{width:100%;order:2}.thread{left:8px}}
+
+.panel{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:120px var(--gutter) 80px}
+.panel.right{justify-content:flex-end}
+.col{width:min(100%,35rem);display:flex;flex-direction:column;gap:22px}
+.chapter{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--red);font-size:14px;font-weight:600}
+.chapter .num{font-family:var(--font-bn);font-size:15px;font-weight:400;padding:3px 12px;border:1.5px solid var(--red);border-radius:999px;line-height:1.5}
+.chapter svg{font-size:16px}
+.display{font-family:var(--font-display);font-weight:400;line-height:1.04;margin:0;color:var(--ink);text-wrap:balance;letter-spacing:-.005em}
+.display em{font-style:italic;color:var(--red)}
+h2.display{font-size:clamp(2.4rem,5vw,3.7rem)}
+.bn-line{font-family:var(--font-bn);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.5;color:var(--red-deep);margin:-10px 0 0}
+.body{margin:0;max-width:33rem}
+.body + .body{margin-top:-8px}
+.note{font-size:13px;color:var(--red-deep);margin:0}
+.sun{position:absolute;right:max(6vw,calc(50% - 46vw));top:50%;width:min(52vh,40vw);aspect-ratio:1;transform:translateY(-50%);border-radius:50%;z-index:-1;opacity:.92;background:linear-gradient(to bottom,var(--red) 0 54%,transparent 54%),repeating-linear-gradient(to bottom,var(--red) 0 9px,transparent 9px 18px)}
+
+/* buttons: a jamdani border, Bangla on top, a 3D press */
+.btn{--bg:var(--red);--fg:var(--cream);--edge:var(--red-deep);position:relative;display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:9px 22px 9px 16px;border:0;border-radius:16px 16px 16px 4px;background:var(--bg);color:var(--fg);text-decoration:none;cursor:pointer;font:inherit;text-align:left;box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3.5px var(--fg),0 5px 0 var(--edge);transform:translateY(0);transition:transform .2s cubic-bezier(.2,.9,.3,1.4),box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3.5px var(--fg),0 7px 0 var(--edge)}
+.btn:active{transform:translateY(4px);box-shadow:inset 0 0 0 2px var(--bg),inset 0 0 0 3.5px var(--fg),0 1px 0 var(--edge)}
+.btn svg{font-size:18px;transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.btn:hover svg{transform:rotate(90deg) scale(1.15)}
+.btn span{display:flex;flex-direction:column;line-height:1.15}
+.btn .bn{font-size:18px}
+.btn small{font-size:12.5px;font-weight:500;opacity:.88}
+.btn.ghost{--bg:var(--cream);--fg:var(--red);--edge:var(--red)}
+.btn.river{--bg:var(--river);--fg:var(--cream);--edge:#1d3c42}
+.ctas{display:flex;flex-wrap:wrap;gap:14px 16px}
+.card{position:relative;background:var(--paper);border:1.5px solid var(--ink);border-radius:16px;padding:18px}
+.card::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(179,38,30,.45);border-radius:12px;pointer-events:none}
+@media (max-width:820px){
+  .sun{right:50%;top:26vh;width:min(38vh,70vw);transform:translate(50%,-50%)}
+  .panel.right{justify-content:flex-start}
+  .panel{align-items:flex-end;padding-top:48vh;padding-bottom:56px}
+  .panel.tall{padding-top:38vh}
+  .col{background:rgba(247,239,221,.93);box-shadow:0 0 0 14px rgba(247,239,221,.93)}
+  canvas#gl{z-index:0}  /* on phones the fish and plate pass behind the text, never over it */
+}
+</style>
+
+<header class="bar">
+  <a class="brand" href="#top"><svg class="buti turn" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><b lang="bn">ইলিশ মাছ</b><span>of Bangladesh</span></a>
+  <nav aria-label="Chapters"><a href="#story"><span class="bn" lang="bn">গল্প</span>Story</a><a href="#pick"><span class="bn" lang="bn">বাজার</span>Buying</a><a href="#jatka"><span class="bn" lang="bn">জাটকা</span>Jatka</a><a href="#cuts"><span class="bn" lang="bn">পিস</span>Cuts</a><a href="#table"><span class="bn" lang="bn">রান্না</span>Dishes</a><a href="#care"><span class="bn" lang="bn">যত্ন</span>Care</a><a href="#promise"><span class="bn" lang="bn">প্রতিজ্ঞা</span>Promise</a></nav>
+</header>
+<div class="thread" aria-hidden="true"><i id="threadLine"></i><svg id="threadTip" class="buti" viewBox="0 0 9 9"><use href="#b1"/></svg></div>
+
+<main id="top">
+  <style>
+  h1.display{display:flex;flex-direction:column;gap:0}
+  .mask{display:block;overflow:hidden;padding:.12em .1em .14em 0;margin-bottom:-.12em}
+  h1 .mask:first-child{font-size:clamp(5.2rem,16vw,10.5rem);padding-top:.02em}
+  h1 .mask:first-child .title-bn{font-size:1em}
+  .mask>span{display:block}
+  .title-bn{font-family:var(--font-title);font-weight:400;font-size:clamp(5.2rem,16vw,10.5rem);line-height:1.12;padding:.24em .14em .06em .04em;margin:-.14em 0 -.1em;color:var(--red);background:linear-gradient(100deg,var(--red) 0 38%,#eec2b0 46%,var(--red) 54% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 7s ease-in-out 1.6s infinite}
+  @keyframes shine{0%,62%{background-position:100% 0}100%{background-position:-60% 0}}
+  .title-en{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+  .title-en em{font-size:.7em}
+  .purpose{display:flex;flex-direction:column;gap:2px;padding-left:16px;border-left:3px solid var(--red)}
+  .purpose .bn{font-size:clamp(1.5rem,2.6vw,2rem);color:var(--red);line-height:1.4}
+  .purpose span:last-child{font-family:var(--font-display);font-style:italic;font-size:1.35rem;line-height:1.2}
+  .lede{font-size:clamp(1.08rem,1.5vw,1.22rem);margin:0;max-width:32rem}
+  </style>
+  <section class="panel" data-stop="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="col">
+      <p class="chapter"><svg class="buti turn" viewBox="0 0 9 9" aria-hidden="true"><use href="#b2"/></svg><span class="bn" lang="bn">বাংলাদেশের জাতীয় মাছ</span> · The national fish of Bangladesh</p>
+      <h1 class="display" aria-label="ইলিশ, Ilish Mach">
+        <span class="mask"><span class="title-bn" lang="bn">ইলিশ</span></span>
+        <span class="mask"><span class="title-en">Ilish Mach <em>· the hilsa</em></span></span>
+      </h1>
+      <p class="purpose reveal"><span class="bn" lang="bn">ভালোবেসে খাই, যত্নে রাখি।</span><span>Eat it with love. Keep it with care.</span></p>
+      <p class="lede reveal">This is the story of one silver fish: how it swims home every monsoon, how to bring a good one to your table, and what it takes to make sure it keeps coming back. Scroll, and swim along with it.</p>
+      <div class="ctas reveal">
+        <a class="btn" href="#story"><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span><b class="bn" lang="bn">গল্প শুরু</b><small>Begin the story</small></span></a>
+        <a class="btn ghost" href="#pick"><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b2"/></svg><span><b class="bn" lang="bn">বাজারে চলুন</b><small>Take me to the bazaar</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <style>
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .facts div{padding:14px 12px 12px 0;display:flex;flex-direction:column;gap:4px}
+  .facts div+div{border-left:1px solid var(--ink);padding-left:14px}
+  .facts b{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.6vw,2.6rem);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+  .facts span{font-size:.86rem;line-height:1.35}
+  .loop{display:flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}
+  .loop span{padding:4px 12px;border:1.5px solid var(--river);color:var(--river);border-radius:999px;font-weight:600}
+  .loop span .bn{font-weight:400;margin-right:4px}
+  .loop i{font-style:normal;color:var(--red)}
+  @media (max-width:820px){.facts{grid-template-columns:1fr}.facts div+div{border-left:0;border-top:1px solid var(--ink);padding-left:0}}
+  </style>
+  <section class="panel right" id="story" data-stop="home">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ১</span>Where it comes from</p>
+      <h2 class="display reveal">A fish raised by <em>three waters</em></h2>
+      <p class="bn-line reveal" lang="bn">তিন জলের মাছ: সাগর, মোহনা, নদী।</p>
+      <p class="body reveal">Our ilish is born in a river, grows up in the sea and comes home to spawn. As the rains begin it leaves the Bay of Bengal, pushes up the Meghna estuary against the current and climbs into the rivers to lay its eggs.</p>
+      <p class="body reveal">Nobody farms it. Every ilish you have ever eaten was wild, and was brought in by someone who knows these waters by heart.</p>
+      <div class="loop reveal" aria-label="Life cycle: from the Bay of Bengal, through the Meghna estuary, up the river to spawn, and the young swim back to the sea"><span><b class="bn" lang="bn">সাগর</b>Bay of Bengal</span><i>→</i><span><b class="bn" lang="bn">মোহনা</b>Meghna estuary</span><i>→</i><span><b class="bn" lang="bn">নদী</b>River, to spawn</span><i>↺</i><span><b class="bn" lang="bn">জাটকা</b>The young return</span></div>
+      <div class="facts reveal">
+        <div><b>80%+</b><span>of the world’s hilsa comes from Bangladesh</span></div>
+        <div><b>1st</b><span>of the 11 countries that produce it</span></div>
+        <div><b>2nd</b><span>GI product of Bangladesh, after jamdani</span></div>
+      </div>
+      <p class="note reveal">The woven motifs on this page are jamdani: the country’s first GI product, framing its second.</p>
+    </div>
+  </section>
+
+  <style>
+  .rain{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+  .rain i{position:absolute;top:-12%;width:1.5px;height:56px;background:linear-gradient(transparent,rgba(47,90,98,.38));animation:drop 1.6s linear infinite}
+  @keyframes drop{to{transform:translateY(125vh)}}
+  ul.traits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+  ul.traits li{display:flex;gap:10px;align-items:baseline;font-size:15px}
+  ul.traits svg{color:var(--red);font-size:13px;transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+  ul.traits li:hover svg{transform:rotate(90deg) scale(1.25)}
+  .months-strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;font-size:11px;text-align:center}
+  .months-strip span{padding:6px 0;border-radius:4px;background:rgba(43,26,23,.07)}
+  .months-strip span.peak{background:var(--river);color:var(--cream);font-weight:600}
+  @media (max-width:520px){ul.traits{grid-template-columns:1fr}}
+  </style>
+  <section class="panel" data-stop="season">
+    <div class="rain" aria-hidden="true"></div>
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ২</span>When it arrives</p>
+      <h2 class="display reveal">The whole country <em>waits for rain</em></h2>
+      <p class="bn-line reveal" lang="bn">বর্ষা নামলে ইলিশ ফেরে ঘাটে।</p>
+      <p class="body reveal">When the monsoon breaks, the rivers swell and turn the colour of milky tea, and the first ilish reach the ghats. Prices get argued over in every bazaar. Bones get picked with great patience. And somebody’s mother says this year’s fish is not what it used to be, then quietly asks for a second piece.</p>
+      <div class="months-strip reveal" aria-label="Peak season: July to October"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span class="peak">J</span><span class="peak">A</span><span class="peak">S</span><span class="peak">O</span><span>N</span><span>D</span></div>
+      <p class="note reveal">Peak season: July to October.</p>
+      <ul class="traits reveal">
+        <li><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span>Silver flanks, blue-green back</span></li>
+        <li><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span>A forked tail built for long swims</span></li>
+        <li><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span>Soft, rich flesh that needs little help</span></li>
+        <li><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span>More fine bones than seems fair</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <style>
+  .checks{display:flex;flex-direction:column;gap:4px;padding:12px}
+  .check{display:flex;align-items:flex-start;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;transition:background .2s}
+  .check:hover{background:rgba(179,38,30,.06)}
+  .check input{appearance:none;flex:none;width:26px;height:26px;margin:2px 0 0;border:2px solid var(--red);border-radius:8px 8px 8px 2px;display:grid;place-items:center;cursor:pointer;transition:background .2s,transform .3s cubic-bezier(.2,.9,.3,1.6)}
+  .check input::after{content:"";width:11px;height:6px;border:solid var(--cream);border-width:0 0 3px 3px;transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.6);margin-top:-3px}
+  .check input:checked{background:var(--red);transform:rotate(-8deg)}
+  .check input:checked::after{transform:rotate(-45deg) scale(1)}
+  .check b{display:block;font-weight:600}
+  .check b .bn{font-weight:400;color:var(--red);margin-left:6px}
+  .check small{display:block;font-size:14px;color:var(--ink-soft);line-height:1.45}
+  .meter{display:flex;flex-direction:column;gap:8px}
+  .meter-bar{height:12px;border-radius:999px;background:rgba(43,26,23,.1);overflow:hidden}
+  .meter-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9a9488,var(--silver),var(--red));border-radius:inherit;transition:width .5s cubic-bezier(.2,.9,.3,1.2)}
+  .verdict{font-family:var(--font-display);font-size:1.6rem;line-height:1.15;margin:0;min-height:1.2em}
+  .verdict .bn{color:var(--red);font-size:.95em;margin-right:6px}
+  </style>
+  <section class="panel right tall" id="pick" data-stop="pick">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৩</span>At the bazaar</p>
+      <h2 class="display reveal">Choosing <em>the one</em></h2>
+      <p class="bn-line reveal" lang="bn">মাছওয়ালা বলবে সবই পদ্মার। হাতে ধরে দেখুন।</p>
+      <p class="body reveal">The fishmonger will swear every fish came from the Padma. Trust your hands instead. Pick it up by the head, run through the checks, and watch our ilish come alive as you tick them.</p>
+      <div class="card checks reveal" role="group" aria-label="Freshness checklist">
+        <label class="check"><input type="checkbox" class="pick"><span><b>Red gills <span class="bn" lang="bn">লাল কানকো</span></b><small>Lift the gill cover. Bright red is good; brown or grey is a warning.</small></span></label>
+        <label class="check"><input type="checkbox" class="pick"><span><b>Clear, bright eyes <span class="bn" lang="bn">স্বচ্ছ চোখ</span></b><small>Clear and full, never milky or sunken.</small></span></label>
+        <label class="check"><input type="checkbox" class="pick"><span><b>Firm at the shoulder <span class="bn" lang="bn">শক্ত পিঠ</span></b><small>Press gently near the back. It should spring back.</small></span></label>
+        <label class="check"><input type="checkbox" class="pick"><span><b>A clean river smell <span class="bn" lang="bn">টাটকা গন্ধ</span></b><small>Fresh, like the water it came from. A heavy fishy smell means walk on.</small></span></label>
+        <label class="check"><input type="checkbox" class="pick"><span><b>Fresh, not frozen <span class="bn" lang="bn">বরফ নয়</span></b><small>Freezing costs it some texture. In season, buy it fresh.</small></span></label>
+      </div>
+      <div class="meter" aria-live="polite">
+        <div class="meter-bar"><i id="pickBar"></i></div>
+        <p class="verdict" id="pickVerdict"></p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .ruler-box{display:flex;flex-direction:column;gap:14px}
+  .ruler-read{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .ruler-read output{font-family:var(--font-display);font-size:3.2rem;line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+  .tag{font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px;background:var(--red);color:var(--cream);transition:background .3s}
+  .tag .bn{font-weight:400;margin-right:6px}
+  .tag.ok{background:var(--river)}
+  .scale{position:relative;height:30px;margin-top:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc(100%/40));opacity:.85;border-bottom:2px solid var(--ink)}
+  .scale::after{content:"25 cm";position:absolute;left:50%;top:-22px;bottom:-6px;line-height:1;border-left:3px solid var(--red);padding-left:6px;font-size:12px;font-weight:700;color:var(--red)}
+  input[type=range]{width:100%;height:44px;accent-color:var(--red);cursor:pointer;margin:0}
+  .scale-labels{display:flex;justify-content:space-between;font-size:12px;margin-top:-8px}
+  .grow{margin:0;font-size:15px}
+  </style>
+  <section class="panel" id="jatka" data-stop="ruler">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৪</span>The jatka check</p>
+      <h2 class="display reveal">Let the little ones <em>grow up</em></h2>
+      <p class="bn-line reveal" lang="bn">ছোট ইলিশ জাটকা, ওকে বড় হতে দিন।</p>
+      <p class="body reveal">A young ilish under 25 cm, nose to tail, is a jatka. From 1 November to 30 June the law protects it: no catching, carrying, selling or buying. Drag the ruler and watch our fish grow toward the size where it is fair to take.</p>
+      <div class="card ruler-box reveal">
+        <div class="ruler-read"><output id="cm" for="len">18 cm</output><span class="tag" id="cmTag"></span></div>
+        <div>
+          <div class="scale" aria-hidden="true"></div>
+          <label for="len" class="note" style="display:block;margin-top:8px">Length, nose to tail</label>
+          <input type="range" id="len" min="5" max="45" step="1" value="18">
+          <div class="scale-labels" aria-hidden="true"><span>5 cm</span><span>45 cm</span></div>
+        </div>
+        <p class="grow" id="grow" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <style>
+  .cutmap{display:flex;flex-direction:column;gap:12px}
+  .cutmap svg{width:100%;height:auto;display:block}
+  .cutmap .seg{fill:#dfe3df;stroke:var(--ink);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+  .cutmap .seg:hover{fill:#c9d3d2}
+  .cutmap .seg.on{fill:var(--red)}
+  .cut-btns{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{min-height:44px;padding:6px 14px 6px 12px;border-radius:12px 12px 12px 3px;border:1.5px solid var(--ink);background:var(--cream);color:var(--ink);font:500 15px/1.1 var(--font-body);cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .2s cubic-bezier(.2,.9,.3,1.5),background .2s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip .bn{font-size:17px;color:var(--red)}
+  .chip[aria-pressed=true]{background:var(--ink);color:var(--cream)}
+  .chip[aria-pressed=true] .bn{color:#f1b9ad}
+  .cut-info h3{margin:0;font-family:var(--font-display);font-weight:400;font-size:1.9rem;line-height:1.15}
+  .cut-info h3 .bn{color:var(--red);margin-right:8px}
+  .cut-info p{margin:6px 0 0}
+  .cut-info small{display:block;margin-top:8px;font-weight:600;color:var(--river)}
+  </style>
+  <section class="panel right tall" id="cuts" data-stop="cuts">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৫</span>Know your cuts</p>
+      <h2 class="display reveal">Every piece has <em>a fan club</em></h2>
+      <p class="bn-line reveal" lang="bn">কোন পিস কার? এই নিয়ে সংসারে তর্ক চিরকালের।</p>
+      <p class="body reveal">Every family has its own rules about who gets which piece. Tap the fish, then go and argue with yours.</p>
+      <div class="card cutmap reveal">
+        <svg viewBox="0 0 520 190" role="img" aria-label="Side view of an ilish divided into head, back, belly and tail">
+          <path class="seg" data-cut="lej" d="M120 70 C96 74 74 82 54 90 L8 40 C28 74 34 88 36 98 C34 108 28 122 8 156 L54 106 C74 114 96 120 120 124 Z"/>
+          <path class="seg" data-cut="gada" d="M120 70 C170 52 240 40 300 38 L390 44 L390 96 L120 96 Z"/>
+          <path class="seg" data-cut="peti" d="M120 96 L390 96 L390 150 C330 158 250 154 190 142 C160 136 136 130 120 124 Z"/>
+          <path class="seg" data-cut="matha" d="M390 44 C430 50 470 66 500 92 C506 98 506 102 498 108 C470 130 434 146 390 150 Z"/>
+          <circle cx="462" cy="86" r="7" fill="#2b1a17" pointer-events="none"/>
+          <path d="M412 52 C400 80 400 118 412 142" fill="none" stroke="#2b1a17" stroke-width="1.5" pointer-events="none"/>
+          <path d="M215 38 C225 18 260 14 285 38" fill="#c9d3d2" stroke="#2b1a17" stroke-width="1.5" pointer-events="none"/>
+          <g font-family="Anek Bangla, sans-serif" font-size="15" font-weight="600" fill="#2b1a17" pointer-events="none">
+            <text x="226" y="74">গাদা gada</text><text x="228" y="128">পেটি peti</text><text x="414" y="124">মাথা</text><text x="14" y="182" font-size="13">লেজ lej</text>
+          </g>
+        </svg>
+        <div class="cut-btns" role="group" aria-label="Choose a cut">
+          <button type="button" class="chip" data-cut="peti" aria-pressed="true"><span class="bn" lang="bn">পেটি</span>Peti</button>
+          <button type="button" class="chip" data-cut="gada" aria-pressed="false"><span class="bn" lang="bn">গাদা</span>Gada</button>
+          <button type="button" class="chip" data-cut="matha" aria-pressed="false"><span class="bn" lang="bn">মাথা</span>Matha</button>
+          <button type="button" class="chip" data-cut="lej" aria-pressed="false"><span class="bn" lang="bn">লেজ</span>Lej</button>
+          <button type="button" class="chip" data-cut="dim" aria-pressed="false"><span class="bn" lang="bn">ডিম</span>Dim</button>
+        </div>
+        <div class="cut-info" id="cutInfo" aria-live="polite"></div>
+      </div>
+      <p class="note reveal">Cutting tip from home cooks: steaks about one finger wide.</p>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <style>
+  .feature{border:2px solid var(--red);padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;background:var(--cream);position:relative}
+  .feature::before{content:"";position:absolute;inset:5px;border:1px dashed var(--red);pointer-events:none}
+  .feature h3{font-family:var(--font-display);font-weight:400;font-size:1.9rem;line-height:1.15;margin:0}
+  .feature h3 .bn{display:block;color:var(--red);font-size:1.05em}
+  .feature p{margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13px;border:1px solid var(--ink);padding:2px 10px;border-radius:999px}
+  .dish-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .dish-count{font-family:var(--font-bn);color:var(--red);font-size:15px}
+  .dish{display:flex;flex-direction:column;gap:14px}
+  .dish-name{margin:0;font-family:var(--font-title);font-weight:400;color:var(--red);font-size:clamp(3rem,7vw,4.6rem);line-height:1.3;padding-top:.1em}
+  .dish h2{margin-top:-14px}
+  .dish .meta{display:flex;flex-wrap:wrap;gap:8px}
+  .dish .meta span{font-size:13px;font-weight:600;border:1.5px solid var(--river);color:var(--river);padding:3px 10px;border-radius:999px}
+  details.recipe{border:1.5px dashed var(--red);border-radius:12px;padding:12px 16px;background:var(--paper)}
+  details.recipe summary{cursor:pointer;font-weight:600;color:var(--red);min-height:28px}
+  details.recipe ul,details.recipe ol{margin:8px 0 0;padding-left:20px;font-size:.96rem}
+  </style>
+  <section class="panel right" id="table" data-stop="table">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৬</span>On the table</p>
+      <h2 class="display reveal">Start with it <em>fried</em></h2>
+      <p class="bn-line reveal" lang="bn">গরম ভাত, ইলিশ ভাজা, একটা কাঁচা মরিচ।</p>
+      <div class="feature reveal">
+        <h3><span class="bn" lang="bn">ইলিশ ভাজা ও বেগুন ভাজা</span>Ilish bhaja with begun bhaja</h3>
+        <p>Thick steaks fried crisp in mustard oil, rounds of aubergine fried in the same pan, and that golden oil poured over a mound of hot rice. Add one green chilli. That is the whole recipe, and it is perfect.</p>
+        <div class="chips"><span>Monsoon lunch</span><span>Mustard oil</span><span>Eat with your hands</span></div>
+      </div>
+      <div class="dish-nav reveal"><button type="button" class="btn river" id="spin"><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b2"/></svg><span><b class="bn" lang="bn">আজ কী রান্না?</b><small>Pick tonight’s dish for me</small></span></button><span class="dish-count" id="spinSay" aria-live="polite"><span lang="bn">আরও পাঁচ পদ নিচে</span> · five more below</span></div>
+    </div>
+  </section>
+
+  <section class="panel right" id="dish1" data-stop="dish1">
+    <div class="col dish">
+      <p class="chapter"><span class="num" lang="bn">পদ ১</span>The classic</p>
+      <p class="dish-name reveal" lang="bn">সর্ষে ইলিশ</p>
+      <h2 class="display reveal">Shorshe ilish</h2>
+      <p class="body reveal">The dish most people mean when they say ilish. Black and yellow mustard, ground with green chillies until it bites back, then simmered with the fish until the gravy turns gold.</p>
+      <div class="meta reveal"><span>Mustard</span><span>Peti and gada</span><span>Weeknight hero</span></div>
+      <details class="recipe reveal"><summary>Cook it tonight · serves 4</summary>
+        <ul><li>6 ilish steaks, peti and gada</li><li>3 tbsp black and 1 tbsp yellow mustard seeds, soaked, ground with 2 green chillies and a pinch of salt</li><li>½ tsp turmeric, salt to taste</li><li>4 tbsp mustard oil, plus a spoon to finish</li><li>¼ tsp nigella seeds, 4 slit green chillies</li></ul>
+        <ol><li>Rub the fish with salt and turmeric; rest 10 minutes.</li><li>Warm the oil, add the nigella and chillies.</li><li>Stir in the mustard paste with half a cup of water; simmer 2 minutes.</li><li>Lay the fish in one layer, cover and cook on low 8 to 10 minutes, turning once.</li><li>Finish with a spoon of raw mustard oil. Rest 5 minutes, then rice.</li></ol>
+        <p class="note" style="margin-top:8px">A home-style recipe; every family adjusts the chillies.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel right" id="dish2" data-stop="dish2">
+    <div class="col dish">
+      <p class="chapter"><span class="num" lang="bn">পদ ২</span>Gentle and rich</p>
+      <p class="dish-name reveal" lang="bn">ভাপা ইলিশ</p>
+      <h2 class="display reveal">Bhapa ilish</h2>
+      <p class="body reveal">Steaks coated in mustard paste, sealed in a banana leaf or a covered tiffin box and steamed until the fish barely holds together. No frying, no fuss, and very hard to stop eating.</p>
+      <div class="meta reveal"><span>Steamed</span><span>Banana leaf</span><span>Sunday lunch</span></div>
+    </div>
+  </section>
+
+  <section class="panel right" id="dish3" data-stop="dish3">
+    <div class="col dish">
+      <p class="chapter"><span class="num" lang="bn">পদ ৩</span>Tastes like home</p>
+      <p class="dish-name reveal" lang="bn">ইলিশ বেগুনের ঝোল</p>
+      <h2 class="display reveal">Ilish begun er jhol</h2>
+      <p class="body reveal">A thin turmeric broth with ilish, soft aubergine and a pinch of nigella seed, served in a steel bati. Light enough for every day, and the dish that most often tastes like someone’s mother made it.</p>
+      <div class="meta reveal"><span>Broth</span><span>Aubergine</span><span>Every day</span></div>
+    </div>
+  </section>
+
+  <section class="panel right" id="dish4" data-stop="dish4">
+    <div class="col dish">
+      <p class="chapter"><span class="num" lang="bn">পদ ৪</span>For guests</p>
+      <p class="dish-name reveal" lang="bn">ইলিশ পোলাও</p>
+      <h2 class="display reveal">Ilish polao</h2>
+      <p class="body reveal">Fragrant rice cooked with whole steaks tucked inside and crisp fried onions on top. You make this when guests are coming and you want them to talk about it on the way home.</p>
+      <div class="meta reveal"><span>Rice</span><span>Fried onion</span><span>Special days</span></div>
+    </div>
+  </section>
+
+  <section class="panel right" id="dish5" data-stop="dish5">
+    <div class="col dish">
+      <p class="chapter"><span class="num" lang="bn">পদ ৫</span>New year morning</p>
+      <p class="dish-name reveal" lang="bn">পান্তা ইলিশ</p>
+      <h2 class="display reveal">Panta ilish</h2>
+      <p class="body reveal">Rice soaked overnight in water, with fried ilish, raw onion and green chilli: the breakfast of Pohela Boishakh. The new year falls inside the jatka ban, so this is the day to insist on a grown fish.</p>
+      <div class="meta reveal"><span>Soaked rice</span><span>14 April</span><span>Pohela Boishakh</span></div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true"></div>
+
+  <style>
+  .cal{display:flex;flex-direction:column;gap:10px;padding:4px 0 22px}
+  .months,.track{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+  .months span{font-size:11px;text-align:center;border-left:1px solid rgba(43,26,23,.35);padding:2px 0}
+  .months span:last-child{border-right:1px solid rgba(43,26,23,.35)}
+  .cal-body{position:relative;display:flex;flex-direction:column;gap:10px}
+  .row{display:flex;flex-direction:column;gap:4px}
+  .row>span{font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .row>span .bn{font-weight:400;color:var(--red);margin-left:6px}
+  .row>span em{font-style:normal;font-weight:400;font-size:13px}
+  .track{position:relative;height:16px;border:1.5px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100%/12 - 1px),rgba(43,26,23,.22) calc(100%/12 - 1px),rgba(43,26,23,.22) calc(100%/12))}
+  .track i{position:absolute;top:0;bottom:0;display:block;background:var(--red)}
+  .track i.d{background:var(--red-deep)}
+  .track i.k{background:var(--ink)}
+  .today{position:absolute;top:-6px;bottom:-4px;width:0;border-left:2px dashed var(--river);pointer-events:none}
+  .today b{position:absolute;bottom:-20px;left:-22px;font-size:11px;color:var(--river);white-space:nowrap}
+  .status{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px 14px 14px 4px;background:var(--river);color:var(--cream)}
+  .status svg{font-size:20px;flex:none;margin-top:3px}
+  .status p{margin:0}
+  .status strong{display:block;font-family:var(--font-display);font-weight:400;font-size:1.45rem;line-height:1.15}
+  </style>
+  <section class="panel tall" id="care" data-stop="care">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৭</span>Looking after it</p>
+      <h2 class="display reveal">We wait, so they <em>return</em></h2>
+      <p class="bn-line reveal" lang="bn">অপেক্ষা করি, যেন ইলিশ আবার ফেরে।</p>
+      <div class="status reveal" aria-live="polite"><svg class="buti turn" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><p><strong id="statusHead">Checking today’s rules…</strong><span id="statusBody"></span></p></div>
+      <p class="body reveal">Three times a year, Bangladesh closes its waters. The Bay rests in spring. The jatka get eight months to grow. And in October, when the mother fish swim upriver full of roe, everyone stops for 22 days.</p>
+      <div class="cal reveal" role="img" aria-label="Calendar of fishing closures: jatka ban from 1 November to 30 June, Bay of Bengal closure from 15 April to 11 June, and a 22 day mother ilish ban in October, 8 to 29 October in 2026.">
+        <div class="months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+        <div class="cal-body">
+          <div class="row"><span>Jatka ban<span class="bn" lang="bn">জাটকা</span><em>1 Nov to 30 Jun · under 25 cm</em></span><div class="track"><i style="left:0;width:49.6%"></i><i style="left:83.6%;width:16.4%"></i></div></div>
+          <div class="row"><span>Bay closure<span class="bn" lang="bn">সাগর</span><em>15 Apr to 11 Jun · 58 days</em></span><div class="track"><i class="k" style="left:28.8%;width:15.6%"></i></div></div>
+          <div class="row"><span>Mother ilish ban<span class="bn" lang="bn">মা ইলিশ</span><em>22 days in October</em></span><div class="track"><i class="d" style="left:77%;width:5.8%"></i></div></div>
+          <div class="today" id="todayLine" hidden><b>Today</b></div>
+        </div>
+      </div>
+      <p class="body reveal">The October dates follow the moon, so they move every year: in 2026 the ban ran from 8 to 29 October. And it matters. The national catch fell from 571,000 tonnes in 2022–23 to 529,000 tonnes a year later.</p>
+    </div>
+  </section>
+
+  <style>
+  .scene{width:100%;height:auto;display:block;border-radius:16px;background:linear-gradient(#f9e5cf,#f7efdd 58%,#dfe7e4 58%,#c9d8d6);border:1.5px solid var(--ink)}
+  .scene .boat{animation:rock 5.5s ease-in-out infinite;transform-origin:300px 270px;transform-box:view-box}
+  .scene .wave{animation:drift 9s linear infinite}
+  .scene .wave.b{animation-duration:13s;animation-direction:reverse}
+  .scene .net{animation:net 4s ease-in-out infinite;transform-origin:372px 196px;transform-box:view-box}
+  @keyframes rock{50%{transform:translateY(4px) rotate(1.4deg)}}
+  @keyframes drift{to{transform:translateX(-60px)}}
+  @keyframes net{50%{transform:scaleX(1.06) rotate(-2deg)}}
+  .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+  .people div{padding:14px 12px 12px 0;display:flex;flex-direction:column;gap:4px}
+  .people div+div{border-left:1px solid var(--ink);padding-left:14px}
+  .people b{font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,3.6vw,2.6rem);line-height:1;color:var(--river)}
+  .people span{font-size:.88rem;line-height:1.35}
+  </style>
+  <section class="panel tall" id="majhi" data-stop="majhi">
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">অধ্যায় ৮</span>The people behind it</p>
+      <h2 class="display reveal">The hands that <em>bring it home</em></h2>
+      <p class="bn-line reveal" lang="bn">ভোরের আগে মাঝি নৌকা ভাসায়, জাল ফেলে, অপেক্ষা করে।</p>
+      <svg class="scene reveal" viewBox="0 0 600 360" role="img" aria-label="Illustration: a majhi casting a net from a wooden boat at dawn on the river">
+        <g opacity=".9"><circle cx="455" cy="140" r="70" fill="#b3261e"/><g fill="#f7efdd"><rect x="380" y="150" width="150" height="5"/><rect x="380" y="162" width="150" height="5"/><rect x="380" y="174" width="150" height="5"/><rect x="380" y="186" width="150" height="5"/><rect x="380" y="198" width="150" height="8"/></g></g>
+        <g class="wave b" stroke="#2f5a62" stroke-width="2" fill="none" opacity=".45"><path d="M-40 226 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/><path d="M-40 300 q30 -8 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+        <g class="boat">
+          <path d="M120 250 C190 276 400 276 470 248 C480 244 492 232 496 220 C470 238 440 246 300 248 C190 249 140 240 104 222 C108 236 112 244 120 250 Z" fill="#2b1a17"/>
+          <path d="M210 246 C214 214 250 198 290 198 C330 198 362 214 366 246 Z" fill="#7d1712"/>
+          <path d="M216 240 C222 216 254 204 290 204 C326 204 356 216 360 240" fill="none" stroke="#d9a24e" stroke-width="2" stroke-dasharray="4 5"/>
+          <g fill="#2b1a17"><circle cx="400" cy="160" r="9"/><path d="M393 168 L407 168 L412 214 L388 214 Z"/><path d="M390 214 L384 246 L392 246 L398 220 Z"/><path d="M410 214 L414 246 L406 246 L402 220 Z"/><path d="M405 176 L436 166 L438 172 L408 184 Z"/><path d="M395 176 L374 194 L379 199 L398 184 Z"/></g>
+          <path d="M392 152 C396 146 406 146 410 152" stroke="#b3261e" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </g>
+        <g class="net" stroke="#2b1a17" stroke-width="1" fill="none" opacity=".75">
+          <path d="M436 168 L540 250"/><path d="M436 168 L520 262"/><path d="M436 168 L498 270"/><path d="M436 168 L476 274"/><path d="M436 168 L558 236"/>
+          <path d="M470 196 C490 200 510 206 524 214" /><path d="M492 222 C512 226 532 230 548 236" /><path d="M478 262 C500 264 520 260 540 250"/>
+        </g>
+        <g class="wave" stroke="#2f5a62" stroke-width="2.5" fill="none" opacity=".7"><path d="M-40 262 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/><path d="M-40 330 q30 -9 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/></g>
+      </svg>
+      <p class="body reveal">Before sunrise on the Meghna, a majhi pushes his nouka out, pays out a long net and waits for the tide to turn. It is patient, physical work, done by families who have fished these rivers for generations.</p>
+      <div class="people reveal">
+        <div><b>½ million</b><span>fishers depend on ilish directly</span></div>
+        <div><b>2 million</b><span>more depend on it indirectly</span></div>
+      </div>
+      <p class="body reveal">When the rivers close, their boats stay ashore too, and the government provides food assistance to fishing families during the bans. The wait is shared. Every ilish on your plate is a promise kept by someone on the water.</p>
+    </div>
+  </section>
+
+  <style>
+  .promises{display:flex;flex-direction:column;gap:4px;padding:12px}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+  .field input{min-height:48px;padding:0 14px;border:1.5px solid var(--ink);border-radius:12px 12px 12px 3px;background:var(--paper);font:500 17px var(--font-body);color:var(--ink)}
+  .pledge{display:none;position:relative;padding:26px 22px 22px;background:var(--cream);border:2px solid var(--red);text-align:center;flex-direction:column;gap:10px;align-items:center}
+  .pledge.show{display:flex}
+  .pledge::before{content:"";position:absolute;inset:5px;border:1px dashed var(--red);pointer-events:none}
+  .pledge .who{margin:0;font-family:var(--font-title);color:var(--red);font-size:2.2rem;line-height:1.4}
+  .pledge ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .pledge ul li .bn{display:block;color:var(--red-deep)}
+  .pledge .when{margin:0;font-size:13px;color:var(--ink-soft)}
+  .burst{position:absolute;left:50%;top:30%;width:0;height:0;pointer-events:none}
+  .burst svg{position:absolute;font-size:18px;color:var(--red)}
+  .signoff{font-family:var(--font-title);color:var(--red);font-size:clamp(2rem,4vw,2.8rem);line-height:1.45;margin:0;display:flex;align-items:center;gap:12px}
+  .signoff svg{font-size:22px}
+  </style>
+  <section class="panel tall" id="promise" data-stop="outro">
+    <div class="sun" aria-hidden="true"></div>
+    <div class="col">
+      <p class="chapter"><span class="num" lang="bn">শেষ অধ্যায়</span>The promise</p>
+      <h2 class="display reveal">Come hungry. Mind the bones. <em>Keep the promise.</em></h2>
+      <p class="bn-line reveal" lang="bn">ভালোবেসে খাই, যত্নে রাখি।</p>
+      <p class="body reveal">That is the whole story: a fish that comes home every year if the river lets it, and if we do too. Make your promise to the ilish.</p>
+      <form id="promiseForm" class="reveal" style="display:flex;flex-direction:column;gap:14px">
+        <div class="card promises" role="group" aria-label="Choose your promises">
+          <label class="check"><input type="checkbox" class="vow" checked value="0"><span><b>I will buy grown ilish, in season. <span class="bn" lang="bn">বড় ইলিশ কিনব, মৌসুমে।</span></b></span></label>
+          <label class="check"><input type="checkbox" class="vow" checked value="1"><span><b>I will say no to jatka. <span class="bn" lang="bn">জাটকা কিনব না।</span></b></span></label>
+          <label class="check"><input type="checkbox" class="vow" checked value="2"><span><b>I will let the river rest in October. <span class="bn" lang="bn">অক্টোবরে নদীকে বিশ্রাম দেব।</span></b></span></label>
+        </div>
+        <label class="field" for="who">Your name (optional)<input id="who" type="text" maxlength="40" autocomplete="given-name" placeholder="Your name, or the whole family"></label>
+        <div class="ctas"><button type="submit" class="btn"><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span><b class="bn" lang="bn">প্রতিজ্ঞা করলাম</b><small>I promise</small></span></button></div>
+      </form>
+      <div class="pledge" id="pledge" aria-live="polite">
+        <div class="burst" id="burst" aria-hidden="true"></div>
+        <p class="who" id="pledgeWho"></p>
+        <ul id="pledgeList"></ul>
+        <p class="when" id="pledgeWhen"></p>
+        <div class="ctas" style="justify-content:center"><button type="button" class="btn ghost" id="copyPledge"><svg class="buti" viewBox="0 0 9 9" aria-hidden="true"><use href="#b2"/></svg><span><b class="bn" lang="bn">কপি করুন</b><small id="copySay">Copy to share</small></span></button></div>
+      </div>
+      <p class="signoff reveal"><svg class="buti turn" viewBox="0 0 9 9" aria-hidden="true"><use href="#b1"/></svg><span lang="bn">ইলিশ মাছ, বাংলাদেশ</span></p>
+    </div>
+  </section>
+</main>
+
+<div class="band" aria-hidden="true"></div>
+
+<style>
+.band{position:relative;z-index:1;display:flex;justify-content:center;gap:10px;padding:18px 0;overflow:hidden;color:var(--red);border-top:1px solid var(--red);border-bottom:1px solid var(--red);background:var(--cream)}
+.band svg{font-size:26px;animation:weave 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*.16s)}
+.band svg:nth-child(even){color:var(--ink)}
+@keyframes weave{0%,100%{transform:scale(.82) rotate(0deg);opacity:.55}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.turn{animation:turn 9s ease-in-out infinite}
+@keyframes turn{0%,40%{transform:rotate(0)}50%,90%{transform:rotate(90deg)}100%{transform:rotate(180deg)}}
+footer{background:var(--red);color:var(--cream);padding:44px var(--gutter) 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:28px;font-size:.95rem}
+footer h4{font-size:14px;margin:0 0 10px;font-weight:600}
+footer h4 .bn{font-weight:400;margin-right:6px}
+footer ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+footer p{margin:0;max-width:34rem}
+footer a:focus-visible{outline-color:var(--cream)}
+</style>
+<footer>
+  <div>
+    <h4><span class="bn" lang="bn">সূত্র</span>Sources</h4>
+    <ul>
+      <li><a href="https://www.tbsnews.net/bangladesh/58-day-fishing-ban-be-imposed-bay-bengal-15-april-1404636">TBS: 80%+ of world hilsa, 1st of 11 countries, Bay closure</a></li>
+      <li><a href="https://www.bssnews.net/others/424733">BSS: 2026 mother hilsa ban, 8 to 29 October</a></li>
+      <li><a href="https://www.bssnews.net/others/440597">BSS: jatka ban to 30 June 2027 and how fast jatka grow</a></li>
+      <li><a href="https://bdnews24.com/bangladesh/4opxk6ot2v">bdnews24: jatka means under 25 cm</a></li>
+      <li><a href="https://www.thedailystar.net/node/1448704">The Daily Star: hilsa gets GI registration (2017)</a></li>
+      <li><a href="https://en.bonikbarta.com/environment/SgZeKi782ldnCXfo/">Bonik Barta: 571,000 t to 529,000 t</a></li>
+      <li><a href="https://thefinancialexpress.com.bd/national/22-day-hilsa-fishing-ban-to-be-lifted-thursday">The Financial Express: peak season July to October</a></li>
+      <li><a href="https://news.mongabay.com/2023/06/climate-change-human-pressures-push-bangladeshs-national-fish-into-decline/">Mongabay: half a million fishers, 2 million more</a></li>
+      <li><a href="https://en.ittefaq.com.bd/16152/58-day-fishing-ban-imposed-in-bay-of-bengal">The Daily Ittefaq: support for fishers during bans</a></li>
+      <li><a href="https://obeta.ttef.in/my-kolkata/food/culinary-expert-and-home-chef-nayana-afrozs-tips-on-buying-ilish-and-a-whole-baked-ilish-recipe/cid/2033084">The Telegraph: Nayana Afroz on buying and cutting ilish</a></li>
+      <li><a href="https://slurrp.com/web-stories/6-basic-things-you-need-to-know-about-prepping-hilsa">Slurrp: freshness signs</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4><span class="bn" lang="bn">এই পাতা</span>About this page</h4>
+    <p>A concept site for the fish itself. The ilish, the glass plate and all six dishes are 3D models built in code with Three.js; the majhi scene is drawn by hand in SVG. The woven motifs are inspired by jamdani. Ban dates are for the 2026–27 cycle; check with the Department of Fisheries before you fish.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGSAP = !!(window.gsap && window.ScrollTrigger);
+  var hasThree = !!window.THREE;
+  var canvas = document.getElementById("gl");
+  var PI = Math.PI;
+  function $(s){ return document.querySelector(s); }
+  function $$(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+
+  /* ---------- decorative bands and rain ---------- */
+  $$(".band").forEach(function(band){
+    var html = "";
+    for(var b=0;b<40;b++){ html += '<svg class="buti" viewBox="0 0 9 9" style="--i:'+b+'"><use href="#b'+(b%2?2:1)+'"/></svg>'; }
+    band.innerHTML = html;
+  });
+  $$(".rain").forEach(function(rain){
+    var html = "";
+    for(var r=0;r<34;r++){ html += '<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:-'+(Math.random()*1.6).toFixed(2)+'s;animation-duration:'+(1.2+Math.random()*.9).toFixed(2)+'s"></i>'; }
+    rain.innerHTML = html;
+  });
+
+  /* ---------- the pose sheet: where the fish is, how big, which way it faces, per chapter ----------
+     plate: the glass plate shows · menu: which dish is on it (0 begun bhaja … 5 panta)
+     rule: the jatka ruler sets the fish's size · fresh: the bazaar checklist sets its looks
+     lift: raises the fish above the plate so the dish can be seen */
+  var D = {fx:-1.55, fy:.2, fs:.5, rx:.1, rz:0, amp:.8, camZ:7.6, plate:1, rule:0, fresh:0, lift:1.15};
+  function dish(n, ry){ var o = {}; for(var k in D){ o[k] = D[k]; } o.menu = n; o.ry = ry; return o; }
+  var STOPS = {
+    hero:   {fx:1.55,  fy:0,   fs:1.2,  ry:PI-.45,   rx:.12,     rz:.04,  amp:1,   camZ:7.5, plate:0, rule:0, fresh:0, menu:0, lift:0},
+    home:   {fx:-1.75, fy:.1,  fs:.8,   ry:2*PI+.4,  rx:-.1,     rz:-.14, amp:1.3, camZ:8.2, plate:0, rule:0, fresh:0, menu:0, lift:0},
+    season: {fx:1.3,   fy:0,   fs:1.7,  ry:3*PI,     rx:0,       rz:0,    amp:.25, camZ:7.5, plate:0, rule:0, fresh:0, menu:0, lift:0},
+    pick:   {fx:-1.6,  fy:.05, fs:1.0,  ry:4*PI+.2,  rx:.08,     rz:.06,  amp:1,   camZ:7.8, plate:0, rule:0, fresh:1, menu:0, lift:0},
+    ruler:  {fx:1.35,  fy:0,   fs:1.0,  ry:5*PI,     rx:0,       rz:0,    amp:.35, camZ:7.5, plate:0, rule:1, fresh:0, menu:0, lift:0},
+    cuts:   {fx:-1.75, fy:.12, fs:.55,  ry:6*PI-.3,  rx:-.08,    rz:-.1,  amp:1.2, camZ:8,   plate:0, rule:0, fresh:0, menu:0, lift:0},
+    table:  {fx:-1.55, fy:.2,  fs:1.0,  ry:6*PI,     rx:0,       rz:.14,  amp:0,   camZ:7.5, plate:1, rule:0, fresh:0, menu:0, lift:0},
+    dish1: dish(1, 6*PI+.2), dish2: dish(2, 6*PI-.2), dish3: dish(3, 6*PI+.2), dish4: dish(4, 6*PI-.2), dish5: dish(5, 6*PI+.2),
+    care:   {fx:1.7,   fy:.1,  fs:.46,  ry:7*PI-.3,  rx:2*PI,    rz:0,    amp:1.5, camZ:7.5, plate:0, rule:0, fresh:0, menu:5, lift:0},
+    majhi:  {fx:1.65,  fy:.25, fs:.62,  ry:7*PI+.25, rx:2*PI,    rz:.05,  amp:1.2, camZ:7.8, plate:0, rule:0, fresh:0, menu:5, lift:0},
+    outro:  {fx:1.35,  fy:.05, fs:1.15, ry:9*PI-.4,  rx:2*PI+.1, rz:-.05, amp:1,   camZ:8,   plate:0, rule:0, fresh:0, menu:5, lift:0}
+  };
+  var NUM = ["fx","fy","fs","ry","rx","rz","amp","camZ","plate","rule","fresh","menu","lift"];
+
+  // shared state between the page's controls and the 3D scene
+  var ruler = {k:.72, cur:.72};
+  var fresh = {q:0, cur:0, pulse:0};
+
+  var sections = $$("[data-stop]");
+  var stops = sections.map(function(el){ return {el:el, key:el.getAttribute("data-stop"), at:0}; });
+  var maxScroll = 1;
+
+  function measure(){
+    var vh = window.innerHeight;
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    var prev = -1;
+    stops.forEach(function(s,i){
+      var r = s.el.getBoundingClientRect();
+      var top = r.top + window.pageYOffset;
+      var at = top + r.height/2 - vh/2;
+      if(i===0) at = 0;
+      at = Math.min(Math.max(at, prev+1), maxScroll + i);
+      s.at = at; prev = at;
+    });
+  }
+
+  function smooth(a,b,x){ var t=Math.min(1,Math.max(0,(x-a)/(b-a))); return t*t*(3-2*t); }
+  function mix(a,b,t){ return a+(b-a)*t; }
+
+  var cur = {}, tgt = {};
+  function sample(y, out){
+    var k = 0;
+    for(var i=0;i<stops.length-1;i++){ if(y >= stops[i].at) k = i; }
+    var a = stops[k], b = stops[Math.min(k+1, stops.length-1)];
+    var span = Math.max(1, b.at - a.at);
+    var raw = Math.min(1, Math.max(0, (y - a.at)/span));
+    var t = smooth(.18,.82,raw);
+    var A = STOPS[a.key], B = STOPS[b.key];
+    for(var n=0;n<NUM.length;n++){ out[NUM[n]] = mix(A[NUM[n]], B[NUM[n]], t); }
+    out.travel = Math.sin(t*PI);   // 0 at rest, 1 mid-flight
+  }
+
+  /* ---------- smooth scroll + text motion ---------- */
+  var lenis = null;
+  if(hasGSAP){
+    gsap.registerPlugin(ScrollTrigger);
+    if(!reduce && window.Lenis){
+      try{
+        lenis = new Lenis();
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add(function(time){ lenis.raf(time*1000); });
+        gsap.ticker.lagSmoothing(0);
+      }catch(e){ lenis = null; }
+    }
+    if(!reduce){
+      gsap.from(".mask > span", {yPercent:110, duration:1.4, ease:"expo.out", stagger:.12, delay:.15});
+      gsap.utils.toArray(".reveal").forEach(function(el){
+        gsap.from(el, {y:36, duration:1.2, ease:"expo.out", scrollTrigger:{trigger:el, start:"top 92%", once:true}});
+      });
+    }
+  }
+  function goTo(el){ if(lenis) lenis.scrollTo(el, {duration:1.6}); else el.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
+  $$('a[href^="#"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      var el = document.querySelector(a.getAttribute("href"));
+      if(!el) return;
+      e.preventDefault();
+      goTo(el);
+    });
+  });
+
+  var threadLine = $("#threadLine"), threadTip = $("#threadTip");
+
+  /* ---------- chapter 3: choosing the one (the fish freshens as you tick) ---------- */
+  var picks = $$("input.pick");
+  var VERDICTS = [
+    ['এখনো ম্লান', 'Dull eyes, no shine. Start ticking.'],
+    ['হুম…', 'Keep looking.'],
+    ['মন্দ না', 'Not bad. Not convinced yet.'],
+    ['জমছে', 'Getting there. Haggle a little.'],
+    ['প্রায়!', 'Nearly. Check those gills again.'],
+    ['নিয়ে যান!', 'Take it home. The rice is on.']
+  ];
+  function scorePick(e){
+    var n = picks.filter(function(p){ return p.checked; }).length;
+    $("#pickBar").style.width = (n/picks.length*100) + "%";
+    $("#pickVerdict").innerHTML = '<span class="bn" lang="bn">' + VERDICTS[n][0] + '</span>' + VERDICTS[n][1];
+    fresh.q = n/picks.length;
+    if(e && e.target && e.target.checked) fresh.pulse = 1;
+  }
+  picks.forEach(function(p){ p.addEventListener("change", scorePick); });
+  scorePick();
+
+  /* ---------- chapter 4: the jatka ruler (the fish grows with it) ---------- */
+  var len = $("#len"), cmOut = $("#cm"), cmTag = $("#cmTag"), grow = $("#grow");
+  function readRuler(){
+    var cm = parseInt(len.value, 10);
+    cmOut.textContent = cm + " cm";
+    var jatka = cm < 25;
+    cmTag.innerHTML = jatka ? '<span class="bn" lang="bn">জাটকা</span>Put it back' : '<span class="bn" lang="bn">বড় ইলিশ</span>Fair game in season';
+    cmTag.className = "tag" + (jatka ? "" : " ok");
+    if(jatka){
+      var months = Math.ceil((25 - cm)/3.25);
+      grow.textContent = "Jatka grow about 3 to 3.5 cm a month. Leave this one about " + months + (months === 1 ? " month" : " months") + " and it reaches 25 cm.";
+    } else {
+      grow.textContent = "A November fry of 3 to 5 cm reaches 25 to 30 cm and around 400 g by May or June, if it is left alone.";
+    }
+    ruler.k = Math.min(1.45, Math.max(.3, cm/25));
+  }
+  len.addEventListener("input", readRuler);
+  readRuler();
+
+  /* ---------- chapter 5: the cut map ---------- */
+  var CUTS = {
+    peti:  {bn:"পেটি", en:"Peti, the belly", text:"The prize. Soft, rich and with fewer bones, so it is usually the first piece served. Best in shorshe ilish or simply fried.", use:"Try it in: shorshe ilish, bhaja"},
+    gada:  {bn:"গাদা", en:"Gada, the back", text:"Firmer steaks from above the spine, with more of the famous fine bones. They hold their shape in a broth.", use:"Try it in: begun er jhol, bhapa"},
+    matha: {bn:"মাথা", en:"Matha, the head", text:"Too good to throw away. Cooked down with greens or dal, it flavours a whole pot.", use:"Try it in: kochu shak, dal"},
+    lej:   {bn:"লেজ", en:"Lej, the tail", text:"Thin, bony and very crisp when fried. In some families there is a queue for it.", use:"Try it in: bhaja"},
+    dim:   {bn:"ডিম", en:"Dim, the roe", text:"A mother fish in season carries roe, fried as a treat. It is also why the October ban exists: those eggs are next year’s ilish.", use:"Try it in: dim bhaja"}
+  };
+  var cutBtns = $$(".cut-btns button"), segs = $$(".cutmap .seg"), cutInfo = $("#cutInfo");
+  function showCut(key){
+    var c = CUTS[key];
+    cutBtns.forEach(function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-cut") === key)); });
+    segs.forEach(function(s){ s.classList.toggle("on", s.getAttribute("data-cut") === key || (key === "dim" && s.getAttribute("data-cut") === "peti")); });
+    cutInfo.innerHTML = '<h3><span class="bn" lang="bn">' + c.bn + '</span>' + c.en + '</h3><p>' + c.text + '</p><small>' + c.use + '</small>';
+    if(hasGSAP && !reduce){ gsap.from(cutInfo, {y:10, opacity:0, duration:.4, ease:"power2.out"}); }
+  }
+  cutBtns.forEach(function(b){ b.addEventListener("click", function(){ showCut(b.getAttribute("data-cut")); }); });
+  segs.forEach(function(s){ s.addEventListener("click", function(){ showCut(s.getAttribute("data-cut")); }); });
+  showCut("peti");
+
+  /* ---------- chapter 6: pick tonight's dish (scrolls the plate to it) ---------- */
+  var dishPanels = $$("[data-stop^='dish']");
+  var lastDish = -1;
+  $("#spin").addEventListener("click", function(){
+    var n;
+    do { n = Math.floor(Math.random()*dishPanels.length); } while(dishPanels.length > 1 && n === lastDish);
+    lastDish = n;
+    var panel = dishPanels[n];
+    $("#spinSay").innerHTML = '<span lang="bn">আজ রাতে: ' + panel.querySelector(".dish-name").textContent + '</span> · ' + panel.querySelector("h2").textContent;
+    setTimeout(function(){ goTo(panel); }, reduce ? 0 : 500);
+  });
+
+  /* ---------- chapter 7: today's rules ---------- */
+  (function(){
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth()+1, d = now.getDate();
+    var md = m*100 + d;
+    var active = [];
+    if(md >= 1101 || md <= 630) active.push("The jatka ban is on: no ilish under 25 cm, caught, carried or sold.");
+    if(md >= 415 && md <= 611) active.push("The Bay of Bengal is closed to all fishing.");
+    if(y === 2026 && md >= 1008 && md <= 1029) active.push("The mother ilish ban is on: no ilish fishing at all.");
+    var dateText = now.toLocaleDateString("en-GB", {day:"numeric", month:"long"});
+    $("#statusHead").textContent = "Today, " + dateText + ": " + (active.length ? active.length + (active.length === 1 ? " rule" : " rules") + " in force" : "no closures");
+    $("#statusBody").textContent = active.length ? " " + active.join(" ") : " The rivers are open. Peak season runs from July to October.";
+    var frac = (now - new Date(y,0,1))/(new Date(y+1,0,1) - new Date(y,0,1));
+    var line = $("#todayLine");
+    line.style.left = (frac*100).toFixed(2) + "%";
+    line.hidden = false;
+  })();
+
+  /* ---------- the last chapter: the promise ---------- */
+  var VOWS = [
+    ["I will buy grown ilish, in season.", "বড় ইলিশ কিনব, মৌসুমে।"],
+    ["I will say no to jatka.", "জাটকা কিনব না।"],
+    ["I will let the river rest in October.", "অক্টোবরে নদীকে বিশ্রাম দেব।"]
+  ];
+  var pledgeText = "";
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  $("#promiseForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var chosen = $$("input.vow").filter(function(v){ return v.checked; }).map(function(v){ return VOWS[+v.value]; });
+    if(!chosen.length){ $("#pledgeWho").textContent = ""; $("#pledgeList").innerHTML = "<li>Tick at least one promise first.</li>"; $("#pledge").classList.add("show"); return; }
+    var name = $("#who").value.trim();
+    var when = new Date().toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric"});
+    $("#pledgeWho").textContent = name ? name + " · প্রতিজ্ঞা" : "আমার প্রতিজ্ঞা";
+    $("#pledgeList").innerHTML = chosen.map(function(v){ return '<li>' + esc(v[0]) + '<span class="bn" lang="bn">' + esc(v[1]) + '</span></li>'; }).join("");
+    $("#pledgeWhen").textContent = "Promised to the ilish on " + when + ". ভালোবেসে খাই, যত্নে রাখি।";
+    pledgeText = (name ? name + "'s" : "My") + " ilish promise (" + when + "):\n" + chosen.map(function(v){ return "• " + v[0] + " " + v[1]; }).join("\n") + "\nভালোবেসে খাই, যত্নে রাখি। Eat it with love. Keep it with care.";
+    $("#pledge").classList.add("show");
+    $("#copySay").textContent = "Copy to share";
+    setTimeout(function(){ goTo($("#pledge")); }, 150);
+    fresh.pulse = 1;
+    if(hasGSAP && !reduce){
+      gsap.from("#pledge", {scale:.85, opacity:0, duration:.7, ease:"back.out(1.6)"});
+      var burst = $("#burst"), html = "";
+      for(var i=0;i<14;i++){ html += '<svg class="buti" viewBox="0 0 9 9"><use href="#b' + (i%2?2:1) + '"/></svg>'; }
+      burst.innerHTML = html;
+      $$("#burst svg").forEach(function(s, i){
+        var a = i/14*PI*2;
+        gsap.fromTo(s, {x:0, y:0, opacity:1, scale:.4}, {x:Math.cos(a)*170, y:Math.sin(a)*110, opacity:0, scale:1.3, rotation:180, duration:1.2, ease:"power2.out"});
+      });
+    }
+  });
+  $("#copyPledge").addEventListener("click", function(){
+    var say = $("#copySay");
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(pledgeText).then(function(){ say.textContent = "Copied. Share it."; }, function(){ say.textContent = "Couldn’t copy here; select the card text instead."; });
+    } else { say.textContent = "Select the card text to copy it."; }
+  });
+
+  /* ---------- WebGL ---------- */
+  var gl = null;
+  if(hasThree){
+    try{ gl = build(); }catch(e){ gl = null; if(window.console) console.warn(e); }
+  }
+  if(!gl){ canvas.style.display = "none"; }
+
+  function makeCanvas(w,h){ var c=document.createElement("canvas"); c.width=w; c.height=h; return c; }
+
+  function build(){
+    var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true, alpha:true});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(30, 1, .1, 60);
+    camera.position.set(0,0,7.5);
+
+    /* -- a small studio to reflect: soft top box, side strip, one warm red card -- */
+    var envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(12,24,16),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(.82,.77,.68), side:THREE.BackSide})));
+    function card(w,h,r,g,b,x,y,z){
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), new THREE.MeshBasicMaterial({color:new THREE.Color(r,g,b), side:THREE.DoubleSide}));
+      m.position.set(x,y,z); m.lookAt(0,0,0); envScene.add(m);
+    }
+    card(9,9, 5,4.9,4.6, 0,7,2);
+    card(4,8, 3,3,3, -7,1,3);
+    card(3,7, 2.4,2.4,2.4, 5,3,6);
+    card(4,5, 2.0,.45,.3, 7,-2,2);
+    card(14,14, .22,.17,.15, 0,-7,0);
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(envScene, .03).texture;
+
+    var key = new THREE.DirectionalLight(0xfff3e2, 1.25); key.position.set(-3,4,5); scene.add(key);
+    var rimL = new THREE.DirectionalLight(0xffffff, .7); rimL.position.set(3,2,-4); scene.add(rimL);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8a6a5a, .3));
+
+    /* -- body profile -- */
+    function bodyB(s){ return Math.pow(Math.max(0,Math.sin(PI*Math.pow(s,1.3))),.82); }
+    function H(s){ var h=.05+.275*bodyB(s); if(s>.9){ var q=(s-.9)/.1; h*=1-q*q*.78; } return h; }
+    function W(s){ return H(s)*.42+.008; }
+    function YC(s){ return -.035*bodyB(s); }
+    function sx(x){ return (x+1)/2; }
+    function backY(x){ return H(sx(x))+YC(sx(x)); }
+    function bellyY(x){ return -H(sx(x))+YC(sx(x)); }
+
+    var N=110, M=44, pos=[], uvs=[], idx=[], i, j;
+    for(i=0;i<=N;i++){
+      var s=i/N, x=-1+2*s, h=H(s), w=W(s), yc=YC(s);
+      for(j=0;j<=M;j++){
+        var v=j/M, a=v*2*PI, ca=Math.cos(a), sa=Math.sin(a);
+        var keel = ca<0 ? 1-.42*Math.pow(-ca,3) : 1-.12*Math.pow(ca,4);
+        pos.push(x, ca*h+yc, sa*w*keel);
+        uvs.push(s, v);
+      }
+    }
+    for(i=0;i<N;i++){ for(j=0;j<M;j++){
+      var p0=i*(M+1)+j, p1=p0+1, p2=p0+(M+1), p3=p2+1;
+      idx.push(p0,p1,p2, p1,p3,p2);
+    }}
+    var bodyGeo = new THREE.BufferGeometry();
+    bodyGeo.setAttribute("position", new THREE.Float32BufferAttribute(pos,3));
+    bodyGeo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs,2));
+    bodyGeo.setIndex(idx);
+    bodyGeo.computeVertexNormals();
+    // weld the normals along the seam on the back
+    var nrm = bodyGeo.attributes.normal;
+    for(i=0;i<=N;i++){
+      var q0=i*(M+1), q1=q0+M;
+      var nx=nrm.getX(q0)+nrm.getX(q1), ny=nrm.getY(q0)+nrm.getY(q1), nz=nrm.getZ(q0)+nrm.getZ(q1);
+      var nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+      nrm.setXYZ(q0,nx/nl,ny/nl,nz/nl); nrm.setXYZ(q1,nx/nl,ny/nl,nz/nl);
+    }
+
+    /* -- painted skin: colour and scale relief -- */
+    var TW=1024, TH=512;
+    var colC = makeCanvas(TW,TH), cx = colC.getContext("2d");
+    var bumpC = makeCanvas(TW,TH), bx = bumpC.getContext("2d");
+    var grad = cx.createLinearGradient(0,0,0,TH);
+    var half = [[0,"#1f3f47"],[.06,"#2f5a62"],[.115,"#6f9296"],[.17,"#b9c7c6"],[.24,"#dfe3df"],[.36,"#ecece6"],[.5,"#f6f4ee"]];
+    half.forEach(function(st){ grad.addColorStop(st[0],st[1]); });
+    for(i=half.length-2;i>=0;i--){ grad.addColorStop(1-half[i][0], half[i][1]); }
+    cx.fillStyle = grad; cx.fillRect(0,0,TW,TH);
+    // warm flank sheen
+    [.25,.75].forEach(function(v){
+      var g2 = cx.createLinearGradient(0,(v-.07)*TH,0,(v+.07)*TH);
+      g2.addColorStop(0,"rgba(233,205,178,0)"); g2.addColorStop(.5,"rgba(233,205,178,.34)"); g2.addColorStop(1,"rgba(233,205,178,0)");
+      cx.fillStyle = g2; cx.fillRect(0,(v-.07)*TH,TW,.14*TH);
+    });
+    bx.fillStyle = "#808080"; bx.fillRect(0,0,TW,TH);
+    // scales: overlapping shingles from behind the gill to the tail
+    var S0=.05, S1=.77, C=50, R=34;
+    for(var r=0;r<R;r++){ for(var c=0;c<=C;c++){
+      var px=(S0+(c+(r%2)*.5)/C*(S1-S0))*TW, py=(r+.5)/R*TH;
+      var erx=(S1-S0)*TW/C*.66, ery=TH/R*.66;
+      cx.beginPath(); cx.ellipse(px,py,erx,ery,0,PI*.5,PI*1.5);
+      cx.strokeStyle="rgba(22,44,50,.2)"; cx.lineWidth=1.3; cx.stroke();
+      cx.beginPath(); cx.ellipse(px+2,py,erx,ery,0,PI*.5,PI*1.5);
+      cx.strokeStyle="rgba(255,255,255,.2)"; cx.lineWidth=1; cx.stroke();
+      var sg = bx.createLinearGradient(px-erx,0,px+erx,0);
+      sg.addColorStop(0,"rgba(190,190,190,.95)"); sg.addColorStop(1,"rgba(92,92,92,.95)");
+      bx.fillStyle = sg; bx.beginPath(); bx.ellipse(px,py,erx,ery,0,0,PI*2); bx.fill();
+    }}
+    // head: smooth plate, gill cover, shoulder mark, mouth
+    var hg = cx.createLinearGradient(.74*TW,0,.82*TW,0);
+    hg.addColorStop(0,"rgba(150,150,128,0)"); hg.addColorStop(1,"rgba(150,150,128,.2)");
+    cx.fillStyle = hg; cx.fillRect(.74*TW,0,.26*TW,TH);
+    bx.fillStyle = "#7c7c7c"; bx.fillRect(.775*TW,0,.225*TW,TH);
+    [1,-1].forEach(function(sd){
+      function vy(v){ return (sd>0 ? v : 1-v)*TH; }
+      cx.beginPath(); cx.moveTo(.79*TW,vy(.05)); cx.quadraticCurveTo(.735*TW,vy(.25),.79*TW,vy(.45));
+      cx.strokeStyle="rgba(40,52,52,.55)"; cx.lineWidth=3.5; cx.stroke();
+      cx.beginPath(); cx.moveTo(.795*TW,vy(.06)); cx.quadraticCurveTo(.742*TW,vy(.25),.795*TW,vy(.44));
+      cx.strokeStyle="rgba(255,255,255,.35)"; cx.lineWidth=1.5; cx.stroke();
+      bx.beginPath(); bx.moveTo(.79*TW,vy(.05)); bx.quadraticCurveTo(.735*TW,vy(.25),.79*TW,vy(.45));
+      bx.strokeStyle="#303030"; bx.lineWidth=4; bx.stroke();
+      var sp = cx.createRadialGradient(.725*TW,vy(.15),0,.725*TW,vy(.15),17);
+      sp.addColorStop(0,"rgba(24,40,58,.6)"); sp.addColorStop(1,"rgba(24,40,58,0)");
+      cx.fillStyle = sp; cx.fillRect(.725*TW-18,vy(.15)-18,36,36);
+      cx.beginPath(); cx.moveTo(TW,vy(.31)); cx.quadraticCurveTo(.96*TW,vy(.325),.925*TW,vy(.36));
+      cx.strokeStyle="rgba(60,40,40,.7)"; cx.lineWidth=2.5; cx.stroke();
+      // operculum plate sheen
+      var og = cx.createRadialGradient(.84*TW,vy(.27),4,.84*TW,vy(.27),60);
+      og.addColorStop(0,"rgba(255,246,228,.35)"); og.addColorStop(1,"rgba(255,246,228,0)");
+      cx.fillStyle = og; cx.fillRect(.84*TW-60,vy(.27)-60,120,120);
+    });
+    for(i=0;i<7000;i++){
+      cx.fillStyle = Math.random()<.5 ? "rgba(0,20,30,.05)" : "rgba(255,255,255,.06)";
+      cx.fillRect(Math.random()*TW, Math.random()*TH, 1.5, 1.5);
+    }
+    var colTex = new THREE.CanvasTexture(colC); colTex.encoding = THREE.sRGBEncoding; colTex.wrapT = THREE.RepeatWrapping; colTex.anisotropy = 4;
+    var bumpTex = new THREE.CanvasTexture(bumpC); bumpTex.wrapT = THREE.RepeatWrapping;
+
+    var bodyMat = new THREE.MeshPhysicalMaterial({
+      map:colTex, bumpMap:bumpTex, bumpScale:.014,
+      metalness:.82, roughness:.3, clearcoat:.7, clearcoatRoughness:.22, envMapIntensity:1.25
+    });
+
+    /* -- fins -- */
+    var rayC = makeCanvas(64,64), rx2 = rayC.getContext("2d");
+    for(i=0;i<64;i++){ var gv = 150 + Math.round(60*Math.sin(i/64*PI*2*4)); rx2.fillStyle="rgb("+gv+","+(gv+6)+","+(gv+8)+")"; rx2.fillRect(0,i,64,1); }
+    var rayTex = new THREE.CanvasTexture(rayC); rayTex.wrapS = rayTex.wrapT = THREE.RepeatWrapping; rayTex.repeat.set(1,7); rayTex.encoding = THREE.sRGBEncoding;
+    var finMat = new THREE.MeshPhysicalMaterial({
+      color:0x93a4a6, map:rayTex, bumpMap:rayTex, bumpScale:.01, metalness:.4, roughness:.38,
+      transparent:true, opacity:.9, side:THREE.DoubleSide, envMapIntensity:1
+    });
+    function finGeo(build){ var sh = new THREE.Shape(); build(sh); return new THREE.ShapeGeometry(sh, 10); }
+    var tailGeo = finGeo(function(sh){
+      sh.moveTo(-.95,.05); sh.quadraticCurveTo(-1.25,.2,-1.7,.54); sh.quadraticCurveTo(-1.4,.2,-1.24,0);
+      sh.quadraticCurveTo(-1.4,-.2,-1.7,-.54); sh.quadraticCurveTo(-1.25,-.2,-.95,-.05); sh.lineTo(-.95,.05);
+    });
+    var dorsalGeo = finGeo(function(sh){
+      sh.moveTo(.24,backY(.24)-.03); sh.quadraticCurveTo(.13,backY(.1)+.2,.0,backY(0)+.18);
+      sh.quadraticCurveTo(-.16,backY(-.16)+.05,-.3,backY(-.3)-.03); sh.lineTo(.24,backY(.24)-.03);
+    });
+    var analGeo = finGeo(function(sh){
+      sh.moveTo(-.42,bellyY(-.42)+.03); sh.lineTo(-.5,bellyY(-.5)-.1);
+      sh.quadraticCurveTo(-.7,bellyY(-.7)-.03,-.84,bellyY(-.84)+.02); sh.lineTo(-.42,bellyY(-.42)+.03);
+    });
+    var pelvicGeo = finGeo(function(sh){
+      sh.moveTo(.08,bellyY(.08)+.03); sh.lineTo(-.1,bellyY(-.1)-.12); sh.lineTo(-.2,bellyY(-.2)+.03); sh.lineTo(.08,bellyY(.08)+.03);
+    });
+    var pectGeo = finGeo(function(sh){
+      sh.moveTo(0,0); sh.quadraticCurveTo(-.2,-.02,-.36,-.16); sh.quadraticCurveTo(-.15,-.14,0,-.05); sh.lineTo(0,0);
+    });
+
+    var fishRoot = new THREE.Group();
+    var body = new THREE.Mesh(bodyGeo, bodyMat); body.frustumCulled = false; fishRoot.add(body);
+    var bendy = [bodyGeo];
+    [tailGeo,dorsalGeo,analGeo,pelvicGeo].forEach(function(g){
+      var m = new THREE.Mesh(g, finMat); m.frustumCulled = false; fishRoot.add(m); bendy.push(g);
+    });
+    var bases = bendy.map(function(g){ return new Float32Array(g.attributes.position.array); });
+
+    // eyes and pectoral fins sit on the rigid head
+    var eyeC = makeCanvas(4,128), ex = eyeC.getContext("2d");
+    var eg = ex.createLinearGradient(0,0,0,128);
+    eg.addColorStop(0,"#050505"); eg.addColorStop(.15,"#050505"); eg.addColorStop(.17,"#d6c48e");
+    eg.addColorStop(.3,"#9a9c90"); eg.addColorStop(.34,"#262b2c"); eg.addColorStop(.4,"#aab2b0"); eg.addColorStop(1,"#aab2b0");
+    ex.fillStyle = eg; ex.fillRect(0,0,4,128);
+    var eyeTex = new THREE.CanvasTexture(eyeC); eyeTex.encoding = THREE.sRGBEncoding;
+    var eyeMat = new THREE.MeshPhysicalMaterial({map:eyeTex, metalness:.15, roughness:.08, clearcoat:1, clearcoatRoughness:.04});
+    var eyeGeo = new THREE.SphereGeometry(.058,28,18);
+    var wEye = W(sx(.75)), wPec = W(sx(.44));
+    [1,-1].forEach(function(sd){
+      var e = new THREE.Mesh(eyeGeo, eyeMat);
+      e.rotation.x = sd*PI/2; e.scale.set(1,.42,1);
+      e.position.set(.75,.045,sd*(wEye*.86));
+      fishRoot.add(e);
+      var p = new THREE.Mesh(pectGeo, finMat);
+      p.position.set(.44,-.06,sd*(wPec+.004)); p.rotation.y = -sd*.4;
+      fishRoot.add(p);
+    });
+
+    // rig: one group per behaviour
+    var placeRig = new THREE.Group(), floatRig = new THREE.Group(), poseRig = new THREE.Group();
+    poseRig.add(fishRoot); floatRig.add(poseRig); placeRig.add(floatRig); scene.add(placeRig);
+
+    /* -- plate with a red jamdani rim -- */
+    var plate = new THREE.Group();
+    var prof = [[0,0],[1.18,0],[1.38,.03],[1.76,.13],[1.82,.135],[1.82,.1],[1.4,-.02],[0,-.04]].map(function(p){ return new THREE.Vector2(p[0],p[1]); });
+    var dish = new THREE.Mesh(new THREE.LatheGeometry(prof,96),
+      new THREE.MeshPhysicalMaterial({color:0xfdf8ee, roughness:.06, metalness:0, clearcoat:1, clearcoatRoughness:.05, transparent:true, opacity:.22, depthWrite:false, side:THREE.DoubleSide}));
+    dish.rotation.x = PI/2; plate.add(dish);
+    var redMat = new THREE.MeshStandardMaterial({color:0xb3261e, roughness:.35});
+    var band1 = new THREE.Mesh(new THREE.TorusGeometry(1.74,.012,8,120), redMat); band1.position.z = .132; plate.add(band1);
+    var band2 = new THREE.Mesh(new THREE.TorusGeometry(1.44,.008,8,120), redMat); band2.position.z = .05; plate.add(band2);
+    var dots = new THREE.Group();
+    var dotGeo = new THREE.CircleGeometry(.036,4);
+    for(i=0;i<40;i++){
+      var d = new THREE.Mesh(dotGeo, redMat), da = i/40*2*PI;
+      d.position.set(Math.cos(da)*1.59, Math.sin(da)*1.59, .092);
+      d.scale.setScalar(i%2 ? 1 : .55);
+      dots.add(d);
+    }
+    plate.add(dots);
+    plate.position.z = -.3; plate.visible = false;
+    scene.add(plate);
+
+    /* -- begun bhaja: fried aubergine rounds -- */
+    var bgC = makeCanvas(256,256), bg = bgC.getContext("2d");
+    bg.fillStyle = "#2a1026"; bg.fillRect(0,0,256,256);
+    var fg = bg.createRadialGradient(128,128,10,128,128,116);
+    fg.addColorStop(0,"#e0b467"); fg.addColorStop(.45,"#cf9645"); fg.addColorStop(.8,"#b3742c"); fg.addColorStop(.93,"#7a4a1c"); fg.addColorStop(1,"#3a1630");
+    bg.fillStyle = fg; bg.beginPath(); bg.arc(128,128,118,0,PI*2); bg.fill();
+    for(i=0;i<26;i++){
+      var ba=Math.random()*PI*2, br=Math.random()*100, bs=8+Math.random()*20;
+      var sg2 = bg.createRadialGradient(128+Math.cos(ba)*br,128+Math.sin(ba)*br,0,128+Math.cos(ba)*br,128+Math.sin(ba)*br,bs);
+      sg2.addColorStop(0,"rgba(92,46,14,.6)"); sg2.addColorStop(1,"rgba(92,46,14,0)");
+      bg.fillStyle = sg2; bg.fillRect(0,0,256,256);
+    }
+    for(i=0;i<22;i++){
+      var sa2=i/22*PI*2+Math.random()*.2, sr=44+Math.random()*26;
+      bg.save(); bg.translate(128+Math.cos(sa2)*sr,128+Math.sin(sa2)*sr); bg.rotate(sa2);
+      bg.fillStyle="rgba(120,74,26,.75)"; bg.beginPath(); bg.ellipse(0,0,7,3.6,0,0,PI*2); bg.fill();
+      bg.fillStyle="rgba(240,214,150,.8)"; bg.beginPath(); bg.ellipse(0,0,3.6,1.6,0,0,PI*2); bg.fill();
+      bg.restore();
+    }
+    var begTex = new THREE.CanvasTexture(bgC); begTex.encoding = THREE.sRGBEncoding;
+    var capMat = new THREE.MeshPhysicalMaterial({map:begTex, bumpMap:begTex, bumpScale:.02, roughness:.42, metalness:0, clearcoat:.6, clearcoatRoughness:.3});
+    var skinMat = new THREE.MeshPhysicalMaterial({color:0x2a1026, roughness:.3, clearcoat:.7, clearcoatRoughness:.2});
+    var sliceGeo = new THREE.CylinderGeometry(1,1,.2,48);
+    var slices = [];
+    [[-.82,-.74,.37],[-.16,-1.04,.34],[.55,-.86,.36],[-.5,-1.2,.28]].forEach(function(b,bi){
+      var hold = new THREE.Group();
+      var m = new THREE.Mesh(sliceGeo, [skinMat,capMat,capMat]);
+      m.rotation.x = PI/2;
+      hold.add(m);
+      hold.position.set(b[0], b[1], .1 + bi*.045);
+      hold.userData.r = b[2]; hold.userData.tilt = (bi%2 ? -.22 : .18);
+      plate.add(hold); slices.push(hold);
+    });
+
+    /* -- the five dishes: built once, shown one at a time on the glass plate as you scroll -- */
+    function texFrom(c){ var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t; }
+    var SR = .42, SRY = .27;   // a steak's half-width and half-height
+    function steakCap(kind){
+      var c = makeCanvas(256,256), g = c.getContext("2d");
+      var base = {fried:["#d4913e","#94531a"], mustard:["#dba424","#a96c06"], steamed:["#e2b648","#a87a18"], jhol:["#e6ae62","#bf6f22"], polao:["#ecd096","#c08f4e"]}[kind];
+      var gr = g.createRadialGradient(128,128,20,128,128,128);
+      gr.addColorStop(0, base[0]); gr.addColorStop(.8, base[1]); gr.addColorStop(1, "#5b3a1e");
+      g.fillStyle = gr; g.fillRect(0,0,256,256);
+      g.strokeStyle = "rgba(255,240,220,.35)"; g.lineWidth = 3;               // muscle rings
+      for(var r=1;r<5;r++){ g.beginPath(); g.ellipse(128,150,r*22,r*16,0,0,PI*2); g.stroke(); }
+      g.fillStyle = "#3a2414"; g.beginPath(); g.arc(128,96,10,0,PI*2); g.fill();   // spine
+      g.fillStyle = "rgba(60,30,15,.5)"; g.beginPath(); g.ellipse(128,172,26,14,0,0,PI*2); g.fill();   // belly hollow
+      var spot = kind === "fried" ? "rgba(90,45,10,.5)" : (kind === "mustard" || kind === "steamed") ? "rgba(70,40,10,.45)" : "rgba(160,90,20,.3)";
+      for(var i=0;i<140;i++){ g.fillStyle = spot; g.fillRect(Math.random()*256, Math.random()*256, 2.5, 2.5); }
+      g.strokeStyle = kind === "fried" ? "#7a4a1e" : "#c9d1d0"; g.lineWidth = 10;   // the silver skin
+      g.beginPath(); g.arc(128,128,122,0,PI*2); g.stroke();
+      var t = texFrom(c); t.repeat.set(1/(2*SR), 1/(2*SRY)); t.offset.set(.5,.5);
+      return t;
+    }
+    var steakShape = new THREE.Shape(); steakShape.absellipse(0,0,SR,SRY,0,PI*2,false,0);
+    var steakGeo = new THREE.ExtrudeGeometry(steakShape, {depth:.1, bevelEnabled:true, bevelThickness:.025, bevelSize:.025, bevelSegments:2, curveSegments:36});
+    steakGeo.translate(0,0,-.05);
+    var capCache = {};
+    function capFor(kind){
+      if(!capCache[kind]) capCache[kind] = new THREE.MeshPhysicalMaterial({map:steakCap(kind), roughness:kind === "fried" ? .45 : .3, clearcoat:kind === "fried" ? .4 : .8, clearcoatRoughness:.25});
+      return capCache[kind];
+    }
+    var skinSide = new THREE.MeshPhysicalMaterial({color:0xb7c2c2, metalness:.7, roughness:.32, clearcoat:.6});
+    var friedSide = new THREE.MeshPhysicalMaterial({color:0x8a5a2a, roughness:.5, clearcoat:.4});
+    function steak(kind){ return new THREE.Mesh(steakGeo, [capFor(kind), kind === "fried" ? friedSide : skinSide]); }
+
+    var chilliGeo = new THREE.SphereGeometry(1,18,12);
+    var chilliMat = new THREE.MeshPhysicalMaterial({color:0x1f6a12, roughness:.3, clearcoat:.8});
+    var stemGeo = new THREE.CylinderGeometry(.015,.02,.09,8);
+    var stemMat = new THREE.MeshStandardMaterial({color:0x6e8f3a, roughness:.6});
+    function chilli(){
+      var g = new THREE.Group();
+      var b = new THREE.Mesh(chilliGeo, chilliMat); b.scale.set(.05,.34,.05); g.add(b);
+      var st = new THREE.Mesh(stemGeo, stemMat); st.position.y = .36; g.add(st);
+      return g;
+    }
+    var onionMat = new THREE.MeshPhysicalMaterial({color:0x9c3f72, roughness:.35, clearcoat:.7});
+    function onion(r){ return new THREE.Mesh(new THREE.TorusGeometry(r,.022,8,40), onionMat); }
+    function pool(r, color, opacity){
+      return new THREE.Mesh(new THREE.CircleGeometry(r,64), new THREE.MeshPhysicalMaterial({color:color, roughness:.12, clearcoat:1, clearcoatRoughness:.08, transparent:opacity < 1, opacity:opacity, depthWrite:opacity >= 1}));
+    }
+    var steelMat = new THREE.MeshPhysicalMaterial({color:0xcfd4d6, metalness:.92, roughness:.22, clearcoat:.5});
+    var steelIn = new THREE.MeshPhysicalMaterial({color:0x9ea5a8, metalness:.85, roughness:.3});
+    function bati(r){
+      var g = new THREE.Group();
+      var rim = new THREE.Mesh(new THREE.TorusGeometry(r,.06,12,72), steelMat); rim.position.z = .07; g.add(rim);
+      var bot = new THREE.Mesh(new THREE.CircleGeometry(r,64), steelIn); bot.position.z = .005; g.add(bot);
+      return g;
+    }
+    var grainGeo = new THREE.SphereGeometry(1,7,5);
+    var tmp = new THREE.Object3D();
+    function scatter(count, R, H, color, sx, sy, sz){
+      var m = new THREE.InstancedMesh(grainGeo, new THREE.MeshStandardMaterial({color:color, roughness:.55}), count);
+      for(var n=0;n<count;n++){
+        var rr = R*Math.sqrt(Math.random()), a = Math.random()*PI*2;
+        tmp.position.set(Math.cos(a)*rr, Math.sin(a)*rr, .02 + H*(1-(rr/R)*(rr/R))*(.6+.4*Math.random()));
+        tmp.rotation.set(Math.random()*.6, Math.random()*.6, Math.random()*PI);
+        tmp.scale.set(sx, sy, sz);
+        tmp.updateMatrix(); m.setMatrixAt(n, tmp.matrix);
+      }
+      m.instanceMatrix.needsUpdate = true;
+      return m;
+    }
+    function rice(count, R, H, color){ return scatter(count, R, H, color, .048, .014, .014); }
+    function leaf(){
+      var c = makeCanvas(256,128), g = c.getContext("2d");
+      g.fillStyle = "#2f7424"; g.fillRect(0,0,256,128);
+      g.strokeStyle = "rgba(220,240,190,.35)"; g.lineWidth = 2;
+      for(var i=-40;i<280;i+=9){ g.beginPath(); g.moveTo(i,64); g.lineTo(i+40,0); g.moveTo(i,64); g.lineTo(i+40,128); g.stroke(); }
+      g.fillStyle = "#6aa04e"; g.fillRect(0,60,256,8);
+      var LW = 1.45, LH = .8;
+      var t = texFrom(c); t.repeat.set(1/(2*LW), 1/(2*LH)); t.offset.set(.5,.5);
+      var sh = new THREE.Shape(); sh.moveTo(-LW,0); sh.quadraticCurveTo(-.4,LH*1.25,LW,0); sh.quadraticCurveTo(-.4,-LH*1.25,-LW,0);
+      return new THREE.Mesh(new THREE.ShapeGeometry(sh,24), new THREE.MeshPhysicalMaterial({map:t, roughness:.4, clearcoat:.8, side:THREE.DoubleSide}));
+    }
+    var dollopGeo = new THREE.SphereGeometry(1,16,10);
+    var dollopMat = new THREE.MeshPhysicalMaterial({color:0xc98d0c, roughness:.3, clearcoat:.8});
+    function dollop(){ var m = new THREE.Mesh(dollopGeo, dollopMat); m.scale.set(.17,.13,.05); return m; }
+    function wedge(){
+      var g = new THREE.Group();
+      var m = new THREE.Mesh(sliceGeo, [skinMat,capMat,capMat]); m.rotation.x = PI/2; m.scale.set(.22,.22,.22);
+      g.add(m); return g;
+    }
+    var berestaGeo = new THREE.TorusGeometry(.06,.013,6,14,PI*1.3);
+    var berestaMat = new THREE.MeshStandardMaterial({color:0x8a4a18, roughness:.5});
+
+    function put(group, obj, x, y, z, rz){
+      obj.position.set(x, y, z); obj.rotation.z = rz || 0;
+      obj.userData.base = obj.scale.clone(); obj.userData.rz = obj.rotation.z; obj.userData.z = z;
+      group.add(obj); return obj;
+    }
+
+    // 1 · shorshe ilish: mustard gravy, three steaks, green chillies
+    var d1 = new THREE.Group();
+    put(d1, pool(1.18, 0xc07c06, 1), 0, 0, .015);
+    put(d1, steak("mustard"), -.45, .28, .09, .45);
+    put(d1, steak("mustard"), .48, .22, .1, -.35);
+    put(d1, steak("mustard"), .02, -.42, .11, .12);
+    put(d1, chilli(), .78, -.5, .16, .9);
+    put(d1, chilli(), -.82, -.42, .16, -.7);
+    put(d1, chilli(), .1, .7, .17, 1.45);
+    // 2 · bhapa ilish: banana leaf, steamed steaks, mustard paste
+    var d2 = new THREE.Group();
+    put(d2, leaf(), 0, 0, .015, .35);
+    put(d2, steak("steamed"), -.38, .12, .1, .3);
+    put(d2, steak("steamed"), .42, -.04, .11, -.25);
+    put(d2, dollop(), .02, .42, .13);
+    put(d2, dollop(), -.62, -.3, .12);
+    put(d2, chilli(), .62, .46, .16, 1.1);
+    // 3 · begun er jhol: a steel bati of thin turmeric broth
+    var d3 = new THREE.Group();
+    put(d3, bati(1.05), 0, 0, 0);
+    put(d3, steak("jhol"), -.3, .18, .07, .35);
+    put(d3, steak("jhol"), .32, -.2, .075, -.4);
+    put(d3, wedge(), .5, .42, .06, .4);
+    put(d3, wedge(), -.52, -.38, .06, -.6);
+    put(d3, pool(.98, 0xb9561a, .86), 0, 0, .1);
+    put(d3, scatter(40, .85, 0, 0x1a1210, .016, .016, .012), 0, 0, .1);
+    put(d3, chilli(), .05, .62, .13, 1.6);
+    // 4 · ilish polao: a mound of rice, steaks on top, fried onions
+    var d4 = new THREE.Group();
+    put(d4, rice(700, 1.15, .32, 0xf3ead2), 0, 0, 0);
+    put(d4, rice(220, 1.05, .3, 0xd9a22e), 0, 0, 0);
+    put(d4, steak("polao"), -.28, .12, .36, .5);
+    put(d4, steak("polao"), .32, -.08, .38, -.3);
+    for(i=0;i<16;i++){
+      var ba2 = Math.random()*PI*2, br2 = .2 + Math.random()*.75;
+      put(d4, new THREE.Mesh(berestaGeo, berestaMat), Math.cos(ba2)*br2, Math.sin(ba2)*br2, .3 + Math.random()*.12, Math.random()*PI*2);
+    }
+    put(d4, chilli(), .78, .48, .24, .7);
+    put(d4, chilli(), -.7, -.55, .22, -.5);
+    // 5 · panta ilish: soaked rice in a bati, fried ilish, onion and chilli
+    var d5 = new THREE.Group();
+    var bowl5 = new THREE.Group();
+    bowl5.add(bati(.82));
+    bowl5.add(rice(260, .72, .05, 0xf6f1e4));
+    var water = pool(.8, 0xdde8ea, .5); water.position.z = .09; bowl5.add(water);
+    put(d5, bowl5, -.38, .18, 0);
+    put(d5, steak("fried"), .98, -.62, .1, .55);
+    put(d5, onion(.17), .92, .52, .05);
+    put(d5, onion(.12), .74, .8, .06);
+    put(d5, onion(.1), 1.08, .3, .055);
+    put(d5, chilli(), .28, -1.08, .1, 1.25);
+    put(d5, chilli(), .58, -.98, .11, 1.0);
+
+    var DISHES = [null, d1, d2, d3, d4, d5];
+    [d1,d2,d3,d4,d5].forEach(function(dg){ dg.traverse(function(o){ if(o.material){ [].concat(o.material).forEach(function(mm){ if(mm !== steelMat && mm !== steelIn && mm !== skinSide){ mm.envMapIntensity = (o.geometry && o.geometry.type === "CircleGeometry") ? .15 : .45; } }); } }); });
+    for(i=1;i<DISHES.length;i++){ DISHES[i].visible = false; plate.add(DISHES[i]); }
+    function dishWeight(n, menu){ return Math.min(1, Math.max(0, 1 - Math.abs(menu - n)*1.6)); }
+
+    var aspect = 1;
+    function resize(){
+      var w = Math.max(1, window.innerWidth), h = Math.max(1, window.innerHeight);
+      renderer.setSize(w,h,false);
+      aspect = w/h;
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+    }
+
+    var pointer = {x:0,y:0,sx:0,sy:0};
+    if(!reduce){
+      window.addEventListener("pointermove", function(e){
+        pointer.x = e.clientX/window.innerWidth*2-1;
+        pointer.y = e.clientY/window.innerHeight*2-1;
+      }, {passive:true});
+    }
+
+    function swim(time, amp){
+      for(var g=0;g<bendy.length;g++){
+        var arr = bendy[g].attributes.position.array, base = bases[g];
+        for(var k=0;k<arr.length;k+=3){
+          var x0 = base[k];
+          var tail = Math.min(1.7, Math.max(0, (1-x0)*.5));
+          arr[k+2] = base[k+2] + Math.sin(x0*2.3 + time*5.2)*amp*.12*tail*tail;
+        }
+        bendy[g].attributes.position.needsUpdate = true;
+      }
+    }
+
+    var lastAmp = -1;
+    function draw(s, time, dt){
+      var portrait = aspect < .9;
+      var fx = portrait ? s.fx*.12 : s.fx*Math.min(1, aspect/1.6);
+      var fy = portrait ? s.fy*.4+.9 : s.fy;
+      var fs = portrait ? s.fs*.58 : s.fs;
+      var motion = reduce ? .2 : 1;
+
+      // the jatka ruler grows or shrinks the fish while its section is on screen
+      ruler.cur += (ruler.k - ruler.cur)*(reduce ? 1 : Math.min(1, dt*8));
+      fs *= 1 + (s.rule||0)*(ruler.cur - 1);
+
+      // the bazaar checklist: from dull and milky-eyed to sparkling, and back to normal after
+      fresh.cur += (fresh.q - fresh.cur)*Math.min(1, dt*4);
+      fresh.pulse = Math.max(0, fresh.pulse - dt*1.6);
+      var look = mix(1, .05 + fresh.cur*1.25, s.fresh||0);   // 1 = how the fish normally looks
+      var dull = Math.max(0, 1-look), shine = Math.max(0, look-1);
+      bodyMat.roughness = Math.min(.85, Math.max(.14, .3 + dull*.45 - shine*.55));
+      bodyMat.metalness = Math.min(.95, Math.max(.3, .82 - dull*.45 + shine*.4));
+      bodyMat.clearcoat = Math.min(1, Math.max(.05, .7*look));
+      bodyMat.envMapIntensity = 1.25*(.35 + .65*Math.min(look, 1.35));
+      bodyMat.color.setRGB(1-dull*.38, 1-dull*.4, 1-dull*.46);
+      eyeMat.emissive.setScalar(dull*.45);
+      eyeMat.roughness = .08 + dull*.6;
+
+      pointer.sx += (pointer.x-pointer.sx)*.06;
+      pointer.sy += (pointer.y-pointer.sy)*.06;
+      camera.position.set(pointer.sx*.25, -pointer.sy*.16, s.camZ);
+      camera.lookAt(0,0,0);
+
+      // an arc toward the camera while travelling makes the crossing read as depth
+      placeRig.position.set(fx, fy + s.travel*.25*(portrait ? .3 : 1) + (s.lift||0)*(portrait ? .55 : 1.05), s.travel*1.1);
+      placeRig.scale.setScalar(fs);
+      floatRig.position.y = Math.sin(time*.8)*.05*motion;
+      floatRig.rotation.z = Math.sin(time*.6)*.03*motion;
+      floatRig.rotation.x = Math.sin(time*.45)*.05*motion;
+      var wiggle = fresh.pulse*Math.sin(time*22)*.22;
+      poseRig.rotation.set(s.rx + pointer.sy*.1, s.ry + pointer.sx*.16 + wiggle, s.rz + dull*(s.fresh||0)*.5);
+
+      var amp = (s.amp + s.travel*.8)*(1 - dull*.85) + fresh.pulse*1.2;
+      if(amp > .001 || lastAmp > .001){ swim(time*motion, amp); }
+      lastAmp = amp;
+
+      plate.visible = s.plate > .01;
+      if(plate.visible){
+        var pe = smooth(0,1,s.plate);
+        plate.position.x = fx; plate.position.y = fy - (portrait ? .12 : .22) - (s.lift||0)*(portrait ? .12 : .32);
+        plate.scale.setScalar(Math.max(.001, pe)*(portrait ? .58 : 1)*(1 - (s.lift||0)*.14));
+        plate.rotation.set(pointer.sy*.08, pointer.sx*.1 + (1-pe)*1.2, (1-pe)*-.8);
+        dots.rotation.z = time*.06*motion;
+        var w0 = dishWeight(0, s.menu);
+        for(var b=0;b<slices.length;b++){
+          var sl = slices[b];
+          var pop = Math.max(.001, smooth(b*.12, .6+b*.12, w0));
+          sl.scale.setScalar(sl.userData.r*pop);
+          sl.rotation.z = Math.sin(time*.9 + b*1.7)*.07*motion + b*1.3;
+          sl.rotation.x = sl.userData.tilt + Math.sin(time*.7 + b)*.06*motion;
+          sl.rotation.y = Math.cos(time*.6 + b*2.1)*.08*motion;
+        }
+        for(var di=1; di<DISHES.length; di++){
+          var grp = DISHES[di], w = dishWeight(di, s.menu);
+          grp.visible = w > .01;
+          if(!grp.visible) continue;
+          for(var jj=0; jj<grp.children.length; jj++){
+            var o = grp.children[jj], u = o.userData;
+            var st0 = Math.min(jj*.05, .35);
+            var p = Math.max(.001, smooth(st0, st0 + .55, w));
+            o.scale.set(u.base.x*p, u.base.y*p, u.base.z*p);
+            o.position.z = u.z + (1-p)*.6;
+            o.rotation.z = u.rz + (1-p)*1.4 + Math.sin(time*.8 + jj)*.03*motion;
+          }
+        }
+      }
+      renderer.render(scene,camera);
+    }
+    return {resize:resize, draw:draw};
+  }
+
+  /* ---------- one loop for everything ---------- */
+  var first = true, last = performance.now()/1000, hidden = false;
+  document.addEventListener("visibilitychange", function(){ hidden = document.hidden; last = performance.now()/1000; });
+
+  function tick(){
+    if(hidden) return;
+    var now = performance.now()/1000;
+    var dt = Math.min(.05, Math.max(0, now-last)); last = now;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    sample(y, tgt);
+    // Lenis already smooths the scroll, so the scene follows it directly.
+    var k = (first || lenis || reduce) ? 1 : 1-Math.exp(-dt*9);
+    for(var n=0;n<NUM.length;n++){ var key=NUM[n]; cur[key] = first ? tgt[key] : cur[key]+(tgt[key]-cur[key])*k; }
+    cur.travel = reduce ? 0 : tgt.travel;
+    first = false;
+    var prog = Math.min(1, Math.max(0, y/maxScroll));
+    if(threadLine){ threadLine.style.transform = "scaleY(" + prog.toFixed(4) + ")"; }
+    if(threadTip){ threadTip.style.transform = "translateY(" + (prog*(window.innerHeight-18)).toFixed(1) + "px) rotate(" + (prog*720).toFixed(1) + "deg)"; }
+    if(gl) gl.draw(cur, now, dt);
+  }
+
+  function relayout(){
+    if(gl) gl.resize();
+    measure();
+    if(hasGSAP) ScrollTrigger.refresh();
+  }
+  window.addEventListener("resize", relayout);
+  window.addEventListener("load", relayout);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(relayout); }
+  if(gl) gl.resize();
+  measure();
+
+  if(hasGSAP){ gsap.ticker.add(tick); }
+  else { (function loop(){ tick(); requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body>
+</html>

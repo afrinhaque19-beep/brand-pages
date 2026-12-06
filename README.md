@@ -6,7 +6,7 @@
 
 A collection of contemporary, sleekly technical brand and landing pages. Each one treats the product as the hero of a short film you direct with the scroll wheel: a living backdrop, a signature object at the centre of every scene, and copy that arrives, holds and leaves on cue.
 
-**Live:** [Draconis · No. 113](https://afrinhaque19-beep.github.io/brand-pages/draconis/) &nbsp;·&nbsp; [OFFGRID® · The Creative Afterhours Club](https://afrinhaque19-beep.github.io/brand-pages/offgrid/) &nbsp;·&nbsp; [CUTUP CLUB® · Creative Club](https://afrinhaque19-beep.github.io/brand-pages/cutup/)
+**Live:** [Draconis · No. 113](https://afrinhaque19-beep.github.io/brand-pages/draconis/) &nbsp;·&nbsp; [OFFGRID® · The Creative Afterhours Club](https://afrinhaque19-beep.github.io/brand-pages/offgrid/) &nbsp;·&nbsp; [CUTUP CLUB® · Creative Club](https://afrinhaque19-beep.github.io/brand-pages/cutup/) &nbsp;·&nbsp; [Ilish Mach · Hilsa of Bangladesh](https://afrinhaque19-beep.github.io/brand-pages/ilish/) *(in progress)*
 
 Every page is a self-contained static site in its own folder. There is no build step and no framework; open a folder, serve it, and it runs.
 
@@ -19,6 +19,7 @@ Every page is a self-contained static site in its own folder. There is no build 
 | **Draconis** | Draconis · No. 113 and No. 114 | A men's eau de parfum launched against the Flying Dragon Nebula (Sh 2-113). The bottle drifts through a live nebula, the fog parts under your cursor, and the sky shifts colour with each chapter, from hydrogen red to cobalt and violet. | [**View live →**](https://afrinhaque19-beep.github.io/brand-pages/draconis/) | [`/draconis`](./draconis) |
 | **OFFGRID** | OFFGRID® · The Creative Afterhours Club | A creative club that looks like an underground design magazine that accidentally became a website. Giant outlined type rises in letter by letter over a glossy apple, stickers drift with your cursor and slap onto a board when you click, and print grain covers everything. | [**View live →**](https://afrinhaque19-beep.github.io/brand-pages/offgrid/) | [`/offgrid`](./offgrid) |
 | **CUTUP CLUB** | CUTUP CLUB® · Creative Club | An experimental creative club built like an interactive printed magazine. The page assembles itself like paper arranged on a desk: halftone portrait cutouts slide in, ransom-note letters drop into place, a pair of scissors replaces the cursor, and you can drag the cutouts around a collage desk. | [**View live →**](https://afrinhaque19-beep.github.io/brand-pages/cutup/) | [`/cutup`](./cutup) |
+| **Ilish Mach** *(in progress)* | ইলিশ মাছ · Hilsa of Bangladesh | Work in progress. | [**View live →**](https://afrinhaque19-beep.github.io/brand-pages/ilish/) | [`/ilish`](./ilish) |
 
 <p align="center">
   <img src="draconis/b113.webp" alt="Draconis No. 113 bottle" height="220">
